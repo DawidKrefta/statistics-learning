@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A short introduction to the Central Limit Theorem.">
+    <title>Central Limit Theorem — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./clt.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./clt.html" aria-current="page">CLT</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Central Limit Theorem</h1>
+        </div>
+      </section>
+
+      <section class="simulator-section page-width">
+        <div class="distribution-picker">
+          <span class="picker-label">Choose a population</span>
+          <div class="distribution-options" aria-label="Population distribution">
+            <button class="distribution-button active" type="button" data-distribution="uniform" aria-pressed="true">
+              <span class="distribution-icon die-icon" aria-hidden="true">⚄</span>
+              <span><strong>Uniform</strong><small>Die: outcomes 1–6</small></span>
+            </button>
+            <button class="distribution-button" type="button" data-distribution="bernoulli" aria-pressed="false">
+              <span class="distribution-icon coin-icon" aria-hidden="true">½</span>
+              <span><strong>Bernoulli</strong><small>Coin: 20% / 80%</small></span>
+            </button>
+            <button class="distribution-button" type="button" data-distribution="normal" aria-pressed="false">
+              <span class="distribution-icon normal-icon" aria-hidden="true">∿</span>
+              <span><strong>Normal</strong><small>Mean 0, spread 1</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="simulation-layout">
+          <aside class="simulation-controls">
+            <div class="control-block">
+              <div class="control-heading">
+                <label for="sample-size">Sample size</label>
+                <output id="sample-size-value" for="sample-size">10</output>
+              </div>
+              <input id="sample-size" type="range" min="1" max="30" value="10">
+              <div class="range-labels"><span>1</span><span>30</span></div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-heading">
+                <label for="animation-speed">Animation speed</label>
+              </div>
+              <input id="animation-speed" type="range" min="1" max="9" value="6">
+              <div class="range-labels"><span>Slow</span><span>Fastest</span></div>
+            </div>
+
+            <div class="simulation-actions">
+              <button class="button" id="start-button" type="button">Start <span aria-hidden="true">▶</span></button>
+              <button class="secondary-button" id="pause-button" type="button" disabled>Pause</button>
+              <button class="text-button" id="reset-button" type="button">Reset</button>
+            </div>
+
+            <div class="sample-readout">
+              <span>Current sample</span>
+              <strong id="sample-value">—</strong>
+              <span>Its mean</span>
+              <strong class="sample-mean" id="sample-mean">—</strong>
+            </div>
+          </aside>
+
+          <div class="visual-stage">
+            <div class="stage-status" aria-live="polite">
+              <span class="status-dot"></span>
+              <span id="stage-text">Choose a distribution and start the simulation.</span>
+            </div>
+
+            <div class="chart-grid">
+              <section class="visual-card">
+                <div class="visual-card-heading">
+                  <div><span>01</span><h2>Draw observations</h2></div>
+                  <small>Population distribution</small>
+                </div>
+                <canvas id="source-chart" width="520" height="280" role="img" aria-label="Chosen population distribution"></canvas>
+              </section>
+
+              <section class="visual-card means-card">
+                <div class="visual-card-heading">
+                  <div><span>02</span><h2>Collect their means</h2></div>
+                  <small>Sampling distribution</small>
+                </div>
+                <canvas id="means-chart" width="520" height="280" role="img" aria-label="Distribution of sample means"></canvas>
+              </section>
+            </div>
+
+            <div class="progress-row">
+              <span>Samples built</span>
+              <progress id="simulation-progress" max="1000" value="0"></progress>
+              <strong id="samples-complete">0 / 1,000</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
