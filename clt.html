@@ -6,6 +6,13 @@
     <meta name="description" content="A short introduction to the Central Limit Theorem.">
     <title>Central Limit Theorem — StatLearn</title>
     <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
     <script src="./clt.js" defer></script>
   </head>
   <body>
@@ -19,6 +26,7 @@
           <a href="./index.html">Home</a>
           <a href="./probability.html">Probability</a>
           <a href="./clt.html" aria-current="page">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
           <a href="./practice.html">Practice</a>
         </nav>
       </div>
@@ -114,6 +122,48 @@
             </div>
           </div>
         </div>
+
+        <section class="clt-theory" aria-labelledby="clt-theory-title">
+          <div class="theory-intro">
+            <p class="eyebrow">The new distribution</p>
+            <h2 id="clt-theory-title">The distribution of sample means</h2>
+            <p>
+              If independent random samples each contain <em>n</em> observations from
+              a population with mean <span class="math-inline">μ</span> and standard
+              deviation <span class="math-inline">σ</span>, the sampling distribution
+              of their means has:
+            </p>
+          </div>
+
+          <div class="formula-grid">
+            <article class="formula-card">
+              <span class="formula-name">Mean</span>
+              <div class="formula-expression">\(\mu_{\bar X}=\mu\)</div>
+              <p>The sample means center on the population mean.</p>
+            </article>
+            <article class="formula-card">
+              <span class="formula-name">Variance</span>
+              <div class="formula-expression">\(\sigma_{\bar X}^{2}=\dfrac{\sigma^{2}}{n}\)</div>
+              <p>The variance of the sample means decreases as samples get larger.</p>
+            </article>
+            <article class="formula-card formula-card-highlight">
+              <span class="formula-name">Standard deviation = Standard Error</span>
+              <div class="formula-expression">\[
+                \mathrm{SE}=\sigma_{\bar X}=\frac{\sigma}{\sqrt{n}}
+              \]</div>
+              <p>The standard error is the standard deviation of the sample means.</p>
+            </article>
+          </div>
+
+          <div class="clt-definition">
+            <strong>Central Limit Theorem</strong>
+            <p>
+              For a population with finite mean and variance, the distribution of
+              sample means approaches a normal distribution as the sample size
+              <em>n</em> increases.
+            </p>
+          </div>
+        </section>
       </section>
     </main>
   </body>

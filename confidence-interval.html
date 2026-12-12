@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Build a confidence interval from a standard normal distribution.">
+    <title>Confidence Interval — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+    <script src="./confidence-interval.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html" aria-current="page">Confidence Interval</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Confidence Interval</h1>
+        </div>
+      </section>
+
+      <section class="confidence-section page-width">
+        <div class="confidence-heading">
+          <div>
+            <p class="eyebrow">Build the interval</p>
+            <h2>From a normal distribution to a confidence interval</h2>
+          </div>
+          <p>
+            A sample mean is standardized, its middle probability is chosen, and
+            the result is converted back to the scale of the unknown population mean.
+          </p>
+        </div>
+
+        <div class="confidence-level-picker">
+          <span>Choose confidence level</span>
+          <div class="confidence-levels" aria-label="Confidence level">
+            <button type="button" data-confidence="0.90" aria-pressed="false">90%</button>
+            <button class="active" type="button" data-confidence="0.95" aria-pressed="true">95%</button>
+            <button type="button" data-confidence="0.99" aria-pressed="false">99%</button>
+          </div>
+        </div>
+
+        <div class="normal-panel">
+          <div class="normal-panel-heading">
+            <div>
+              <span class="chart-kicker">STANDARD NORMAL DISTRIBUTION</span>
+              <h2>Find the middle probability</h2>
+            </div>
+            <div class="z-readout">
+              <span>Critical value</span>
+              <strong id="critical-value">\(z_{\alpha/2}=1.960\)</strong>
+            </div>
+          </div>
+          <canvas
+            id="confidence-chart"
+            width="980"
+            height="390"
+            role="img"
+            aria-label="Standard normal curve with the selected confidence interval shaded"
+          ></canvas>
+          <div class="probability-result">
+            <span id="probability-formula">\[
+              P(-1.960 &lt; Z &lt; 1.960)=0.95
+            \]</span>
+            <small id="tail-result">\(\alpha=0.05\), so each tail has probability \(\frac{\alpha}{2}=0.025\)</small>
+          </div>
+        </div>
+
+        <div class="derivation">
+          <div class="derivation-heading">
+            <p class="eyebrow">Algebra, one step at a time</p>
+            <h2>Deriving the interval for μ</h2>
+          </div>
+
+          <ol class="derivation-steps">
+            <li>
+              <span class="step-number">01</span>
+              <div>
+                <h3>Start with a normal sampling distribution</h3>
+                <div class="step-formula">\[
+                  \bar X \approx N\left(\mu,\frac{\sigma^2}{n}\right)
+                \]</div>
+                <p>Here \(N(\text{mean},\text{variance})\) is used. The standard deviation of \(\bar X\) is the standard error: \(\mathrm{SE}=\frac{\sigma}{\sqrt n}\).</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <div>
+                <h3>Standardize the sample mean</h3>
+                <div class="step-formula">\[
+                  Z=\frac{\bar X-\mu}{\mathrm{SE}}\sim N(0,1)
+                \]</div>
+                <p>Subtract the mean and divide by the standard error.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <div>
+                <h3>Choose the middle probability</h3>
+                <div class="step-formula">\[
+                  P\left(-z_{\alpha/2}\lt Z\lt z_{\alpha/2}\right)=1-\alpha
+                \]</div>
+                <p>Each outer tail has probability \(\frac{\alpha}{2}\).</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">04</span>
+              <div>
+                <h3>Substitute and solve for μ</h3>
+                <div class="step-formula">\[
+                  -z_{\alpha/2}\lt\frac{\bar X-\mu}{\mathrm{SE}}\lt z_{\alpha/2}
+                \]</div>
+                <p>Multiplying by \(\mathrm{SE}\) and rearranging isolates the unknown mean \(\mu\).</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="interval-result">
+            <span>Confidence interval for μ</span>
+            <div>\[
+              \bar X\pm z_{\alpha/2}\cdot\mathrm{SE}
+            \]</div>
+            <p>
+              Equivalently:
+              \(\bar X-z_{\alpha/2}\cdot\mathrm{SE}\lt\mu\lt
+              \bar X+z_{\alpha/2}\cdot\mathrm{SE}\)
+            </p>
+          </div>
+
+          <p class="confidence-note">
+            This z-interval is used when the population standard deviation σ is
+            known, or when a large sample makes a normal approximation appropriate.
+          </p>
+
+          <section class="t-theory" aria-labelledby="t-theory-title">
+            <div class="t-theory-heading">
+              <p class="eyebrow">When the population σ is unknown</p>
+              <h2 id="t-theory-title">Use Student's t distribution</h2>
+              <p>
+                Use the t distribution when the population standard deviation is
+                unknown and must be estimated by the sample standard deviation
+                <span>\(s\)</span>.
+              </p>
+            </div>
+
+            <div class="t-layout">
+              <div class="t-conditions">
+                <h3>When it is appropriate</h3>
+                <ul>
+                  <li>The observations are independent and randomly selected.</li>
+                  <li>The population is approximately normal, or the sample is large enough for the Central Limit Theorem.</li>
+                  <li>The population standard deviation <span>\(\sigma\)</span> is unknown.</li>
+                  <li>The degrees of freedom are <span>\(\mathrm{df}=n-1\)</span>.</li>
+                </ul>
+              </div>
+
+              <div class="t-formulas">
+                <article>
+                  <span>Estimated standard error</span>
+                  <div class="t-formula">\[
+                    \widehat{\mathrm{SE}}=\frac{s}{\sqrt n}
+                  \]</div>
+                </article>
+                <article>
+                  <span>t statistic</span>
+                  <div class="t-formula">\[
+                    T=\frac{\bar X-\mu}{s/\sqrt n}
+                    \sim t_{n-1}
+                  \]</div>
+                </article>
+                <article class="t-interval-card">
+                  <span>Confidence interval for μ</span>
+                  <div class="t-formula">\[
+                    \bar X\pm t_{\alpha/2,n-1}\frac{s}{\sqrt n}
+                  \]</div>
+                  <p>
+                    Equivalently:
+                    \(\bar X-t_{\alpha/2,n-1}\frac{s}{\sqrt n}<\mu<
+                    \bar X+t_{\alpha/2,n-1}\frac{s}{\sqrt n}\)
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <p class="t-note">
+              For large <span>\(n\)</span>, the t distribution approaches the
+              standard normal distribution. With a small sample, estimating
+              <span>\(\sigma\)</span> with <span>\(s\)</span> adds uncertainty, so
+              the t interval is wider.
+            </p>
+
+            <section class="confidence-examples" aria-labelledby="confidence-examples-title">
+              <div class="confidence-examples-heading">
+                <p class="eyebrow">Practice</p>
+                <h2 id="confidence-examples-title">Confidence interval examples</h2>
+              </div>
+
+              <article class="confidence-example">
+                <div class="example-prompt">
+                  <span class="example-type">Z interval</span>
+                  <h3>Example 1: Known population standard deviation</h3>
+                  <p>
+                    A random sample of \(n=100\) students has mean test score
+                    \(\bar X=72\). The population standard deviation is known to
+                    be \(\sigma=10\). Construct a 95% confidence interval for
+                    \(\mu\).
+                  </p>
+                </div>
+                <details class="sample-solution">
+                  <summary>
+                    <span>Solution</span>
+                    <span class="summary-action" aria-hidden="true">Show solution</span>
+                  </summary>
+                  <div class="example-content">
+                    <ol>
+                      <li>
+                        Find the standard error:
+                        \[
+                          \mathrm{SE}=\frac{\sigma}{\sqrt n}
+                          =\frac{10}{\sqrt{100}}=1
+                        \]
+                      </li>
+                      <li>
+                        For a 95% confidence interval, \(z_{0.975}=1.96\):
+                        \[
+                          72\pm1.96(1)=72\pm1.96
+                        \]
+                      </li>
+                    </ol>
+                    <p class="example-answer">
+                      \(\boxed{(70.04,\ 73.96)}\)
+                    </p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="confidence-example">
+                <div class="example-prompt">
+                  <span class="example-type t-example-type">Student's t interval</span>
+                  <h3>Example 2: Unknown population standard deviation</h3>
+                  <p>
+                    A random sample of \(n=12\) batteries has mean lifetime
+                    \(\bar X=48\) hours and sample standard deviation \(s=6\)
+                    hours. Construct a 95% confidence interval for \(\mu\).
+                  </p>
+                </div>
+                <details class="sample-solution">
+                  <summary>
+                    <span>Solution</span>
+                    <span class="summary-action" aria-hidden="true">Show solution</span>
+                  </summary>
+                  <div class="example-content">
+                    <ol>
+                      <li>
+                        Estimate the standard error:
+                        \[
+                          \widehat{\mathrm{SE}}=\frac{s}{\sqrt n}
+                          =\frac{6}{\sqrt{12}}\approx1.732
+                        \]
+                      </li>
+                      <li>
+                        The degrees of freedom are:
+                        \[
+                          \mathrm{df}=n-1=11
+                        \]
+                        For 95% confidence,
+                        \(t_{0.975,11}\approx2.201\).
+                      </li>
+                      <li>
+                        Construct the interval:
+                        \[
+                          48\pm2.201(1.732)
+                          =48\pm3.81
+                        \]
+                      </li>
+                    </ol>
+                    <p class="example-answer">
+                      \(\boxed{(44.19,\ 51.81)}\) hours
+                    </p>
+                  </div>
+                </details>
+              </article>
+            </section>
+
+            <section class="effective-sample" aria-labelledby="effective-sample-title">
+              <div>
+                <p class="eyebrow">Plan the sample size</p>
+                <h2 id="effective-sample-title">Required sample size</h2>
+                <p>
+                  Let <span>\(E\)</span> be the desired margin of error and
+                  <span>\(s\)</span> a sample standard deviation from a pilot
+                  study or a reasonable estimate. For planning, use the normal
+                  critical value <span>\(z_{\alpha/2}\)</span>.
+                </p>
+              </div>
+
+              <div class="effective-sample-formula">
+                <div class="sample-result">
+                  \[
+                    n\ge
+                    \left(
+                      \frac{z_{\alpha/2}\,s}{E}
+                    \right)^2
+                  \]
+                </div>
+              </div>
+
+              <p class="effective-sample-note">
+                Round the result up to a whole number. This planning formula uses
+                the z critical value because <span>\(n\)</span> is not known yet.
+                Once the sample has been collected, use the t critical value and
+                <span>\(\mathrm{df}=n-1\)</span> to construct the confidence interval.
+              </p>
+
+              <section class="sample-example" aria-labelledby="sample-example-title">
+                <div class="example-prompt">
+                  <h3 id="sample-example-title">Example problem</h3>
+                  <p>
+                    A pilot sample gives \(s=12\) units. Find the sample size
+                    needed for a 95% confidence interval with margin of error
+                    \(E=3\) units.
+                  </p>
+                </div>
+                <details class="sample-solution">
+                  <summary>
+                    <span>Solution</span>
+                    <span class="summary-action" aria-hidden="true">Show solution</span>
+                  </summary>
+                  <div class="example-content">
+                  <ol>
+                    <li>
+                      For 95% confidence:
+                      \[
+                        \alpha=0.05
+                        \quad\Longrightarrow\quad
+                        z_{\alpha/2}=z_{0.975}=1.96
+                      \]
+                    </li>
+                    <li>
+                      Estimate:
+                      \[
+                        n=\left(\frac{1.96\cdot12}{3}\right)^2
+                        =61.47
+                      \]
+                    </li>
+                    <li>
+                      Round up because the sample size must be a whole number.
+                      <div class="example-small-formula">\(\lceil61.47\rceil=62\)</div>
+                    </li>
+                  </ol>
+                  <p class="example-answer">
+                    Answer: plan to collect at least \(62\) observations.
+                  </p>
+                  </div>
+                </details>
+              </section>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
