@@ -74,9 +74,11 @@ a {
 }
 
 .site-nav {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 5px;
+  overflow-x: auto;
 }
 
 .site-nav a {
@@ -85,6 +87,7 @@ a {
   color: #c7d5e8;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -1356,31 +1359,156 @@ input[type="range"]:focus-visible {
   line-height: 1.7;
 }
 
-.bayes-section {
+.bayes-section,
+.regression-section {
   padding-block: 54px 80px;
 }
 
-.bayes-formula-grid {
+.bayes-formula-grid,
+.regression-formula-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-.bayes-formula-grid .formula-card {
+.bayes-formula-grid .formula-card,
+.regression-formula-grid .formula-card {
   min-width: 0;
+}
+
+.bayes-formula-grid .formula-expression,
+.regression-formula-grid .formula-expression {
+  font-size: clamp(18px, 2.5vw, 22px);
+}
+
+.regression-theory-card {
+  margin-top: 14px;
+}
+
+.regression-theory-card h3 {
+  margin-bottom: 10px;
+  color: var(--navy-900);
+  font-size: 16px;
+}
+
+.regression-theory-card ol {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.regression-theory-card .formula-expression {
+  font-size: clamp(16px, 2.5vw, 22px);
 }
 
 .bayes-example {
   margin-top: 60px;
 }
 
-.bayes-example h2 {
+.regression-example + .regression-example,
+.regression-theory + .regression-example,
+.regression-reference {
+  margin-top: 60px;
+}
+
+.regression-reference-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.regression-reference-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.regression-reference-table th,
+.regression-reference-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.regression-reference-table thead {
+  color: var(--navy-900);
+  background: var(--blue-100);
+}
+
+.regression-reference-table tbody th {
+  width: 35%;
+  font-size: 13px;
+}
+
+.regression-reference-table tbody tr:last-child th,
+.regression-reference-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.regression-reference-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.regression-output-guide {
+  margin-top: 40px;
+}
+
+.regression-annotated-figure {
+  margin: 20px 0 32px;
+}
+
+.regression-annotated-figure figcaption {
+  margin-bottom: 12px;
+}
+
+.regression-annotated-image {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.regression-annotated-image rect {
+  fill: none;
+  stroke: var(--mark-color);
+  stroke-width: 2;
+}
+
+.regression-annotation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.regression-annotation-legend li {
+  padding-left: 8px;
+  border-left: 4px solid var(--mark-color);
+  font-size: 13px;
+}
+
+.mark-orange { --mark-color: #b85900; }
+.mark-blue { --mark-color: #0056c7; }
+.mark-purple { --mark-color: #8037ac; }
+.mark-green { --mark-color: #08733c; }
+.mark-red { --mark-color: #c52d20; }
+.mark-brown { --mark-color: #795044; }
+.mark-teal { --mark-color: #007f89; }
+.mark-pink { --mark-color: #c51c79; }
+
+.bayes-example h2,
+.regression-example h2 {
   color: var(--navy-900);
   font-size: clamp(28px, 4vw, 39px);
   letter-spacing: -1.7px;
 }
 
-.bayes-exercise {
+.bayes-exercise,
+.regression-exercise {
   overflow: hidden;
   border: 1px solid var(--line);
   border-top: 4px solid var(--blue-500);
@@ -1388,41 +1516,73 @@ input[type="range"]:focus-visible {
   background: var(--white);
 }
 
-.bayes-exercise summary {
+.bayes-exercise summary,
+.regression-exercise summary {
   align-items: flex-start;
 }
 
-.bayes-exercise summary:focus-visible {
+.bayes-context,
+.regression-context {
+  display: grid;
+  gap: 10px;
+  padding: 17px 19px;
+  color: var(--navy-900);
+}
+
+.bayes-part,
+.regression-part {
+  border-top: 1px solid var(--line);
+}
+
+.bayes-exercise summary:focus-visible,
+.regression-exercise summary:focus-visible {
   outline: 3px solid var(--blue-500);
   outline-offset: -3px;
 }
 
-.bayes-prompt {
-  display: grid;
-  gap: 10px;
+.bayes-prompt,
+.regression-prompt {
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
   font-weight: 400;
   line-height: 1.7;
 }
 
-.bayes-prompt strong {
+.bayes-prompt strong,
+.regression-prompt strong {
   font-family: "Manrope", sans-serif;
   font-size: 14px;
 }
 
-.bayes-exercise .summary-action {
+.bayes-exercise .summary-action,
+.regression-exercise .summary-action {
   flex-shrink: 0;
 }
 
-.bayes-solution {
-  font-size: 13px;
+.bayes-solution,
+.regression-solution {
+  font-size: 12px;
 }
 
-.bayes-solution h3 {
-  margin: 27px 0 8px;
-  color: var(--navy-900);
-  font-size: 16px;
+.bayes-solution .step-formula,
+.regression-solution .step-formula {
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+.regression-direction-note {
+  color: #b93838;
+  font-weight: 700;
+}
+
+.regression-output {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.regression-output img {
+  display: block;
+  max-width: none;
+  height: auto;
 }
 
 .bayes-tree-scroll {
@@ -1568,7 +1728,8 @@ input[type="range"]:focus-visible {
   }
 
   .formula-grid,
-  .bayes-formula-grid {
+  .bayes-formula-grid,
+  .regression-formula-grid {
     grid-template-columns: 1fr;
   }
 

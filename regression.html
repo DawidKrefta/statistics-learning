@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn simple linear regression formulas and practice working with regression output.">
+    <title>Regression — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./regression.html" aria-current="page">Regression</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Regression</h1>
+          <p class="page-intro-description">Learn the basics of simple linear regression and practice interpreting its output.</p>
+        </div>
+      </section>
+
+      <section class="regression-section page-width">
+        <section class="regression-theory" aria-labelledby="regression-theory-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="regression-theory-title">Simple linear regression</h2>
+            <p>The fitted line is \(\hat y=b_0+b_1x\), where \(\bar x\) and \(\bar y\) are the sample means.</p>
+          </div>
+          <div class="regression-formula-grid">
+            <article class="formula-card">
+              <span class="formula-name">Slope</span>
+              <div class="formula-expression">\[
+                b_1=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}
+                {\sum_{i=1}^{n}(x_i-\bar x)^2}
+                =\frac{SS_{XY}}{SS_{XX}}
+              \]</div>
+              <p>\(SS_{XY}\) is the numerator and \(SS_{XX}\) is the denominator; \(SS_{XX}&gt;0\) is required.</p>
+            </article>
+            <article class="formula-card formula-card-highlight">
+              <span class="formula-name">Y-intercept</span>
+              <div class="formula-expression">\[
+                b_0=\bar y-b_1\bar x
+              \]</div>
+              <p>The fitted line passes through \((\bar x,\bar y)\).</p>
+            </article>
+          </div>
+          <article class="formula-card regression-theory-card">
+            <h3>Sampling distribution of the slope</h3>
+            <p>For \(y_i=\beta_0+\beta_1x_i+\varepsilon_i\), condition on the observed \(x\)-values and assume:</p>
+            <ol>
+              <li><strong>Linearity and zero-mean errors:</strong> \(E(\varepsilon_i\mid X)=0\), so \(E(y_i\mid X)=\beta_0+\beta_1x_i\).</li>
+              <li><strong>Constant variance:</strong> \(\operatorname{Var}(\varepsilon_i\mid X)=\sigma^2\).</li>
+              <li><strong>Independence:</strong> the errors are independent of each other conditional on \(X\).</li>
+              <li><strong>Normality:</strong> each error is normally distributed conditional on \(X\).</li>
+            </ol>
+            <p>For \(SS_{XX}&gt;0\), these assumptions imply an exactly normal sampling distribution for the slope estimator:</p>
+            <div class="formula-expression">\[
+              b_1\mid X\sim N\left(\beta_1,\frac{\sigma^2}{SS_{XX}}\right),
+              \qquad \operatorname{SD}(b_1\mid X)=\frac{\sigma}{\sqrt{SS_{XX}}}
+            \]</div>
+            <p>When \(\sigma\) is unknown, estimate it by \(s=\sqrt{\dfrac{\mathrm{SSE}}{n-2}}\), giving the estimated standard error \(SE(b_1)=\dfrac{s}{\sqrt{SS_{XX}}}\), for \(n&gt;2\).</p>
+            <p>Zero covariance alone does not generally imply independence; jointly normal errors with zero covariance would also suffice.</p>
+            <p class="example-answer">Note: Under these assumptions, \(b_1\) is normally distributed conditional on the observed \(X\)-values. The assumptions are sufficient, not necessary, and diagnostics can assess them but cannot prove they hold.</p>
+          </article>
+          <article class="formula-card regression-theory-card">
+            <h3>Confidence interval for the slope</h3>
+            <p>Under the assumptions above, a \(100(1-\alpha)\%\) confidence interval for \(\beta_1\) is:</p>
+            <div class="formula-expression">\[
+              b_1\pm t_{\frac{\alpha}{2},\,n-2}\,SE(b_1)
+            \]</div>
+            <p>Use \(SE(b_1)=\dfrac{s}{\sqrt{SS_{XX}}}\), where \(t_{\frac{\alpha}{2},\,n-2}\) is the positive t-table critical value with \(n-2\) degrees of freedom and upper-tail probability \(\dfrac{\alpha}{2}\).</p>
+            <p>A confidence interval for the intercept has the same form but uses \(b_0\) and its own standard error \(SE(b_0)\).</p>
+          </article>
+        </section>
+        <section class="regression-example" aria-labelledby="regression-example-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="regression-example-title">1. Testing regression coefficients</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Use the following output from a simple linear regression.</strong>
+              <span>The coefficient estimates and standard errors are rounded to three decimal places. Assume the usual linear regression conditions for t-tests hold. In parts a and b, test \(H_0:\beta_j=0\) against \(H_1:\beta_j\ne 0\).</span>
+              <span>The t-values and p-values have been hidden in the output.</span>
+              <div class="regression-output">
+                <img src="./images/regression-output-exercise-1.png" width="661" height="219" alt="R output: intercept estimate 44.500, standard error 4.138; x estimate 10.100, standard error 1.248; t-values and p-values hidden. Residual standard error 3.945 on 3 degrees of freedom; R-squared 0.9562; adjusted R-squared 0.9416; F-statistic 65.53 on 1 and 3 degrees of freedom.">
+              </div>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) Calculate the t-value for the intercept.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>For a coefficient tested against zero, the t-statistic is:</p>
+                <div class="step-formula">\[
+                  t=\frac{\hat\beta_j-0}{\operatorname{SE}(\hat\beta_j)}
+                \]</div>
+                <p>Substituting the displayed intercept values:</p>
+                <div class="step-formula">\[
+                  t=\frac{44.500}{4.138}\approx 10.754
+                \]</div>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) Calculate the t-value for the coefficient of x.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Use the coefficient estimate and its standard error:</p>
+                <div class="step-formula">\[
+                  t=\frac{\hat\beta_j-0}{\operatorname{SE}(\hat\beta_j)}
+                \]</div>
+                <p>Substituting the displayed values for x:</p>
+                <div class="step-formula">\[
+                  t=\frac{10.100}{1.248}\approx 8.093
+                \]</div>
+                <p>The original output may give a slightly different t-value because it uses unrounded estimates and standard errors.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">c) Using the same coefficient of x, calculate the t-value for \(H_0:\beta_1=1\) against \(H_1:\beta_1\ne 1\).</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Subtract the hypothesized value from the estimate, then divide by the standard error:</p>
+                <div class="step-formula">\[
+                  t=\frac{\hat\beta_1-\beta_{1,0}}{\operatorname{SE}(\hat\beta_1)}
+                \]</div>
+                <p>With \(\beta_{1,0}=1\):</p>
+                <div class="step-formula">\[
+                  t=\frac{10.100-1}{1.248}\approx 7.292
+                \]</div>
+                <p>The t-value is positive because the estimated slope is above the hypothesized value.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">d) For the coefficient of x, test \(H_0:\beta_1\geq 0\) against \(H_1:\beta_1&lt;0\) at \(\alpha=0.05\). The two-sided p-value for testing \(\beta_1=0\) is approximately 0.00394. Do you reject \(H_0\)?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>This is a left-tailed test. The null includes zero, the boundary used to calculate the test statistic. From the displayed coefficient and standard error:</p>
+                <div class="step-formula">\[
+                  t=\frac{\hat\beta_1-0}{\operatorname{SE}(\hat\beta_1)}
+                  =\frac{10.100}{1.248}\approx 8.093
+                \]</div>
+                <p>The statistic is positive, opposite to the alternative's direction. For a symmetric t-distribution, half the two-sided p-value is the right-tail probability, so the left-tail p-value is:</p>
+                <div class="step-formula">\[
+                  p_{\text{left}}=1-\frac{p_{\text{two-sided}}}{2}
+                  \approx 1-\frac{0.00394}{2}=0.99803
+                \]</div>
+                <p>Because \(0.99803&gt;0.05\), do not reject \(H_0\).</p>
+                <p class="regression-direction-note">If the statistic points in the alternative's direction, use \(\dfrac{p_{\text{two-sided}}}{2}\); otherwise, use \(1-\dfrac{p_{\text{two-sided}}}{2}\).</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">e) Calculate a 95% confidence interval for the coefficient of x using a t-table.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>The confidence interval is the estimate plus or minus the critical t-value times its standard error:</p>
+                <div class="step-formula">\[
+                  \hat\beta_1\pm t_{\frac{\alpha}{2},\,df}\operatorname{SE}(\hat\beta_1)
+                \]</div>
+                <p>For 95% confidence, \(\alpha=0.05\), leaving 0.025 in each tail. Using the 3 residual degrees of freedom, the t-table gives \(t_{0.025,3}\approx 3.182\) (upper-tail probability 0.025).</p>
+                <div class="step-formula">\[
+                  10.100\pm 3.182(1.248)\approx 10.100\pm 3.971
+                \]</div>
+                <p class="example-answer">The 95% confidence interval is approximately \((6.129,\,14.071)\), using the rounded table value and displayed inputs.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">f) Calculate the correlation between x and the response using the regression output.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>In simple linear regression with an intercept, the correlation has the same sign as the estimated slope:</p>
+                <div class="step-formula">\[
+                  r=\operatorname{sign}(\hat\beta_1)\sqrt{R^2}
+                \]</div>
+                <p>The slope is positive, so use the positive square root of the unadjusted \(R^2\):</p>
+                <div class="step-formula">\[
+                  r=+\sqrt{0.9562}\approx 0.978
+                \]</div>
+                <p>If the slope were negative, the correlation would be negative. The result is approximate because \(R^2\) is rounded.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">g) Find the two-sided p-value for testing \(H_0:\rho=0\) against \(H_1:\rho\ne 0\), where \(\rho\) is the population correlation between x and the response.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>In simple linear regression with an intercept, testing zero correlation is equivalent to testing a zero slope. Both tests use the same t-statistic and residual degrees of freedom:</p>
+                <div class="step-formula">\[
+                  t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}
+                  =\frac{\hat\beta_1}{\operatorname{SE}(\hat\beta_1)},
+                  \qquad df=n-2=3
+                \]</div>
+                <p>Therefore the two-sided p-value is the same as for the coefficient of x, given in part d):</p>
+                <div class="step-formula">\[
+                  p\approx 0.00394
+                \]</div>
+                <p>Using rounded values of \(r\) or the regression output can lead to slight differences.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="regression-example" aria-labelledby="regression-direction-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="regression-direction-title">2. One-sided regression tests</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Use the same simple linear regression output from exercise 1.</strong>
+              <span>The estimated slope is \(\hat\beta_1=10.100\), its standard error is 1.248, and the two-sided p-value for testing \(\beta_1=0\) is approximately 0.00394. Assume the regression t-test conditions hold and use \(\alpha=0.05\).</span>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) Is there evidence that the mean response increases as x increases? State the hypotheses, calculate the one-sided p-value, and decide whether to reject the null.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>For an increase, the alternative is a positive slope:</p>
+                <div class="step-formula">\[
+                  H_0:\beta_1\leq 0,\qquad H_a:\beta_1&gt;0
+                \]</div>
+                <p>The estimate and test statistic \(t=\dfrac{10.100}{1.248}\approx 8.093\) are positive, matching the alternative. Divide the two-sided p-value by two:</p>
+                <div class="step-formula">\[
+                  p_{\text{one-sided}}\approx\frac{0.00394}{2}=0.00197
+                \]</div>
+                <p>Since \(0.00197&lt;0.05\), reject \(H_0\): there is evidence of an increase.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) With the same data, what if the question instead asks whether the mean response decreases as x increases? State the hypotheses, calculate the one-sided p-value, and decide whether to reject the null.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>For a decrease, the alternative is a negative slope:</p>
+                <div class="step-formula">\[
+                  H_0:\beta_1\geq 0,\qquad H_a:\beta_1&lt;0
+                \]</div>
+                <p>The observed \(t\approx 8.093\) is positive, opposite to the alternative's direction. The left-tail p-value is therefore:</p>
+                <div class="step-formula">\[
+                  p_{\text{one-sided}}\approx 1-\frac{0.00394}{2}=0.99803
+                \]</div>
+                <p>Since \(0.99803&gt;0.05\), do not reject \(H_0\): there is insufficient evidence of a decrease.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="regression-example" aria-labelledby="regression-sums-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="regression-sums-title">3. Sums of squares and R-squared</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Use the following output from a simple linear regression with an intercept.</strong>
+              <span>The displayed output is rounded. Let SSE be the residual sum of squares, SSR the regression (explained) sum of squares, and SST the total sum of squares.</span>
+              <div class="regression-output">
+                <img src="./images/regression-output-exercise-3.png" width="709" height="230" alt="R output: intercept estimate 3.414e+04, standard error 2.491e+03, t value 13.7, p less than 2e-16; lotsize estimate 6.599e+00, standard error 4.458e-01, t value 14.8, p less than 2e-16. Residual standard error 22570 on 544 degrees of freedom; R-squared 0.2871; adjusted R-squared 0.2858; F-statistic 219.1 on 1 and 544 degrees of freedom, p less than 2.2e-16.">
+              </div>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) Find the residual sum of squares, SSE.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>The residual standard error (RSE) and residual degrees of freedom \(df\) give:</p>
+                <div class="step-formula">\[
+                  \mathrm{RSE}=\sqrt{\frac{\mathrm{SSE}}{df}}
+                  \quad\Longrightarrow\quad \mathrm{SSE}=df\cdot\mathrm{RSE}^2
+                \]</div>
+                <p>With \(df=544\) and \(\mathrm{RSE}=22570\):</p>
+                <div class="step-formula">\[
+                  \mathrm{SSE}\approx 544(22570)^2=277{,}116{,}265{,}600
+                \]</div>
+                <p>The result is approximate because the displayed residual standard error is rounded.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) Find the total sum of squares, SST.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>For a regression with an intercept, use the unadjusted \(R^2\):</p>
+                <div class="step-formula">\[
+                  R^2=1-\frac{\mathrm{SSE}}{\mathrm{SST}}
+                  \quad\Longrightarrow\quad \mathrm{SST}=\frac{\mathrm{SSE}}{1-R^2}
+                \]</div>
+                <p>Using \(\mathrm{SSE}\approx 544(22570)^2=277{,}116{,}265{,}600\) and \(R^2=0.2871\):</p>
+                <div class="step-formula">\[
+                  \mathrm{SST}\approx\frac{277{,}116{,}265{,}600}{1-0.2871}
+                  \approx 3.88717\times 10^{11}
+                \]</div>
+                <p>The result is approximate because the displayed inputs are rounded.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">c) Find the regression sum of squares, SSR.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>With an intercept, total variation is the sum of explained and residual variation:</p>
+                <div class="step-formula">\[
+                  \mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}
+                  \quad\Longrightarrow\quad \mathrm{SSR}=R^2\cdot\mathrm{SST}
+                \]</div>
+                <p>Using \(R^2=0.2871\) and \(\mathrm{SST}\approx\dfrac{277{,}116{,}265{,}600}{1-0.2871}\):</p>
+                <div class="step-formula">\[
+                  \mathrm{SSR}\approx 0.2871\left(\frac{277{,}116{,}265{,}600}{1-0.2871}\right)
+                  \approx 1.11601\times 10^{11}
+                \]</div>
+                <p>The result is approximate because the displayed inputs are rounded.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">d) Find and interpret the unadjusted \(R^2\).</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>From the output, \(R^2=0.2871\). Equivalently:</p>
+                <div class="step-formula">\[
+                  R^2=\frac{\mathrm{SSR}}{\mathrm{SST}}\approx 0.2871
+                \]</div>
+                <p>Approximately 28.71% of the house price variation is explained by the linear model using lot size as a predictor. </p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">e) Find the sample size from the residual degrees of freedom.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Simple linear regression with an intercept estimates two coefficients: the intercept and the slope. Therefore:</p>
+                <div class="step-formula">\[
+                  df_{\text{residual}}=n-2
+                  \quad\Longrightarrow\quad n=544+2=546
+                \]</div>
+                <p>We add 2, not 1, because both coefficients use a degree of freedom.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">f) Use the unadjusted \(R^2\) to find the correlation between lotsize and the response.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>In simple linear regression with an intercept, the correlation has the same sign as the estimated slope:</p>
+                <div class="step-formula">\[
+                  r=\operatorname{sign}(\hat\beta_1)\sqrt{R^2}
+                \]</div>
+                <p>The lotsize coefficient is positive, so use the positive square root of the unadjusted \(R^2=0.2871\):</p>
+                <div class="step-formula">\[
+                  r=+\sqrt{0.2871}\approx 0.536
+                \]</div>
+                <p>The correlation is approximate because \(R^2\) is rounded.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="regression-example" aria-labelledby="regression-anova-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="regression-anova-title">4. Reading an ANOVA table</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Use this ANOVA output for a simple linear regression of house price on lotsize, including an intercept.</strong>
+              <span>The displayed sums of squares are rounded. Let SSE be the residual sum of squares, SSR the regression (explained) sum of squares, and SST the total sum of squares.</span>
+              <div class="regression-output">
+                <img src="./images/regression-output-exercise-4.png" width="710" height="140" alt="ANOVA output for response price: lotsize has 1 degree of freedom, sum of squares 1.1156e+11, mean square 1.1156e+11, F value 219.06, p less than 2.2e-16. Residuals have 544 degrees of freedom, sum of squares 2.7704e+11, and mean square 5.0927e+08.">
+              </div>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) Find the residual sum of squares, SSE.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>SSE is the sum of squares in the Residuals row:</p>
+                <div class="step-formula">\[
+                  \mathrm{SSE}\approx 2.7704\times 10^{11}
+                \]</div>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) Find the regression sum of squares, SSR.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>With one predictor, the lotsize row gives the explained sum of squares:</p>
+                <div class="step-formula">\[
+                  \mathrm{SSR}\approx 1.1156\times 10^{11}
+                \]</div>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">c) Calculate the total sum of squares, SST.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>For a model with an intercept, the total sum of squares is:</p>
+                <div class="step-formula">\[
+                  \mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}
+                \]</div>
+                <p>Adding the two sums of squares from the table gives:</p>
+                <div class="step-formula">\[
+                  \mathrm{SST}\approx 1.1156\times 10^{11}+2.7704\times 10^{11}
+                  =3.8860\times 10^{11}
+                \]</div>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">d) Calculate and interpret \(R^2\).</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>The coefficient of determination is the proportion of total variation explained by the regression:</p>
+                <div class="step-formula">\[
+                  R^2=\frac{\mathrm{SSR}}{\mathrm{SST}}
+                  =\frac{\mathrm{SSR}}{\mathrm{SSR}+\mathrm{SSE}}
+                \]</div>
+                <p>Using the displayed ANOVA sums of squares:</p>
+                <div class="step-formula">\[
+                  R^2\approx\frac{1.1156\times 10^{11}}{3.8860\times 10^{11}}
+                  \approx 0.2871
+                \]</div>
+                <p>Approximately 28.71% of the observed variation in house prices around their sample mean is explained by the fitted linear relationship with lotsize. The result is approximate because the table values are rounded.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="regression-reference" aria-labelledby="regression-reference-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Quick reference</p>
+            <h2 id="regression-reference-title">Regression formulas</h2>
+            <p>For simple linear regression with an intercept, \(n&gt;2\) and \(SS_{XX}&gt;0\).</p>
+          </div>
+          <div class="regression-reference-scroll">
+            <table class="regression-reference-table">
+              <thead>
+                <tr><th scope="col">Quantity</th><th scope="col">Formula</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">\(SS_{XX}\)</th>
+                  <td>\(\displaystyle SS_{XX}=\sum_{i=1}^{n}(x_i-\bar x)^2\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">\(SS_{YY}\) (SST)</th>
+                  <td>\(\displaystyle SS_{YY}=\sum_{i=1}^{n}(y_i-\bar y)^2\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">\(SS_{XY}\)</th>
+                  <td>\(\displaystyle SS_{XY}=\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Correlation \(r\)</th>
+                  <td>\(\displaystyle r=\frac{SS_{XY}}{\sqrt{SS_{XX}SS_{YY}}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Slope \(b_1\)</th>
+                  <td>\(\displaystyle b_1=\frac{SS_{XY}}{SS_{XX}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Intercept \(b_0\)</th>
+                  <td>\(\displaystyle b_0=\bar y-b_1\bar x\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">SSE</th>
+                  <td>\(\displaystyle \mathrm{SSE}=\sum_{i=1}^{n}(y_i-\hat y_i)^2=SS_{YY}-b_1SS_{XY}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">SSR</th>
+                  <td>\(\displaystyle \mathrm{SSR}=\sum_{i=1}^{n}(\hat y_i-\bar y)^2\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Total variation</th>
+                  <td>\(\displaystyle \mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Coefficient of determination</th>
+                  <td>\(\displaystyle R^2=\frac{\mathrm{SSR}}{\mathrm{SST}}=1-\frac{\mathrm{SSE}}{\mathrm{SST}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">ANOVA degrees of freedom</th>
+                  <td>\(\displaystyle df_{\mathrm{regression}}=1,\quad df_{\mathrm{error}}=n-2,\quad df_{\mathrm{total}}=n-1\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">ANOVA mean squares</th>
+                  <td>\(\displaystyle \mathrm{MSR}=\frac{\mathrm{SSR}}{1},\quad \mathrm{MSE}=\frac{\mathrm{SSE}}{n-2}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Residual standard error \(s\)</th>
+                  <td>\(\displaystyle s=\sqrt{\frac{\mathrm{SSE}}{n-2}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Slope standard error \(s_{b_1}\)</th>
+                  <td>\(\displaystyle s_{b_1}=\frac{s}{\sqrt{SS_{XX}}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Standard deviation of the estimated mean at \(x_p\)<br>(confidence interval)</th>
+                  <td>\(\displaystyle \sigma_{\hat y_p}=\sigma\sqrt{\frac{1}{n}+\frac{(x_p-\bar x)^2}{SS_{XX}}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Standard deviation of the prediction error at \(x_p\)<br>(prediction interval)</th>
+                  <td>\(\displaystyle \sigma_{y_{\mathrm{new}}-\hat y_p}=\sigma\sqrt{1+\frac{1}{n}+\frac{(x_p-\bar x)^2}{SS_{XX}}}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Slope confidence interval</th>
+                  <td>\(\displaystyle b_1\pm t_{\frac{\alpha}{2},\,n-2}s_{b_1}\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Slope t-statistic</th>
+                  <td>\(\displaystyle t=\frac{b_1-\beta_{1,0}}{s_{b_1}}\quad(H_0:\beta_1=\beta_{1,0})\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Regression F-statistic</th>
+                  <td>\(\displaystyle F=\frac{\mathrm{MSR}}{\mathrm{MSE}}=t^2\quad(H_0:\beta_1=0)\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="regression-reference-note">For the confidence interval, \(t_{\frac{\alpha}{2},\,n-2}\) is the positive critical value with upper-tail probability \(\dfrac{\alpha}{2}\). For \(H_0:\beta_1=0\), the numerator of the t-statistic is \(b_1\).</p>
+          <p class="regression-reference-note">Correlation and \(R^2\) require \(SS_{YY}&gt;0\). The mean and prediction formulas use \(\hat y_p=b_0+b_1x_p\) and the error standard deviation \(\sigma\), assuming independent errors with constant variance; the new observation is independent of the sample. Replace \(\sigma\) with \(s\) to obtain estimated standard errors.</p>
+          <div class="regression-output-guide">
+            <h3>Where to find these values in R</h3>
+            <figure class="regression-annotated-figure">
+              <figcaption><strong>Regression summary</strong> — colored boxes match the values below.</figcaption>
+              <div class="regression-output">
+                <svg class="regression-annotated-image" viewBox="0 0 606 326" width="606" height="326" role="img" aria-labelledby="summary-guide-title summary-guide-desc">
+                  <title id="summary-guide-title">Annotated regression summary</title>
+                  <desc id="summary-guide-desc">Boxes highlight the intercept and slope estimates, slope standard error and t-statistic, residual standard error, residual degrees of freedom, R-squared, and F-statistic. Their values are listed below.</desc>
+                  <image href="./images/regression-reference-summary.png" width="606" height="326"></image>
+                  <rect class="mark-orange" x="125" y="169" width="58" height="17"></rect>
+                  <rect class="mark-blue" x="125" y="187" width="58" height="17"></rect>
+                  <rect class="mark-purple" x="232" y="187" width="51" height="17"></rect>
+                  <rect class="mark-green" x="295" y="187" width="59" height="17"></rect>
+                  <rect class="mark-red" x="224" y="259" width="54" height="17"></rect>
+                  <rect class="mark-brown" x="306" y="259" width="13" height="17"></rect>
+                  <rect class="mark-teal" x="190" y="277" width="60" height="17"></rect>
+                  <rect class="mark-pink" x="120" y="295" width="51" height="17"></rect>
+                </svg>
+              </div>
+              <ul class="regression-annotation-legend">
+                <li class="mark-orange">Intercept \(b_0=44.500\)</li>
+                <li class="mark-blue">Slope \(b_1=10.100\)</li>
+                <li class="mark-purple">Slope standard error \(s_{b_1}=1.248\)</li>
+                <li class="mark-green">Slope \(t=8.095\), for \(H_0:\beta_1=0\)</li>
+                <li class="mark-red">Residual standard error \(s=3.945\)</li>
+                <li class="mark-brown">Residual degrees of freedom \(n-2=3\)</li>
+                <li class="mark-teal">\(R^2=0.9562\)</li>
+                <li class="mark-pink">\(F=65.53\), approximately \(t^2\) using the rounded \(t\)</li>
+              </ul>
+              <p>Other quantities, such as \(r\), SSE, and the confidence interval, are not printed directly in this summary.</p>
+            </figure>
+            <figure class="regression-annotated-figure">
+              <figcaption><strong>ANOVA output</strong> — the calculation below the output uses its sums of squares.</figcaption>
+              <div class="regression-output">
+                <svg class="regression-annotated-image" viewBox="0 0 546 378" width="546" height="378" role="img" aria-labelledby="anova-guide-title anova-guide-desc">
+                  <title id="anova-guide-title">Annotated ANOVA output</title>
+                  <desc id="anova-guide-desc">Boxes highlight the regression and residual degrees of freedom, SSR, SSE, MSR, MSE, F-statistic, and the R-squared calculated beneath the output. Their values are listed below.</desc>
+                  <image href="./images/regression-reference-anova.png" width="546" height="378"></image>
+                  <rect class="mark-brown" x="102" y="203" width="17" height="15"></rect>
+                  <rect class="mark-brown" x="92" y="219" width="27" height="15"></rect>
+                  <rect class="mark-green" x="122" y="203" width="81" height="15"></rect>
+                  <rect class="mark-red" x="122" y="219" width="81" height="15"></rect>
+                  <rect class="mark-blue" x="210" y="203" width="82" height="15"></rect>
+                  <rect class="mark-purple" x="210" y="219" width="82" height="15"></rect>
+                  <rect class="mark-pink" x="303" y="203" width="53" height="15"></rect>
+                  <rect class="mark-teal" x="428" y="271" width="40" height="19"></rect>
+                </svg>
+              </div>
+              <ul class="regression-annotation-legend">
+                <li class="mark-brown">Degrees of freedom: regression \(1\), residual \(544=n-2\)</li>
+                <li class="mark-green">\(\mathrm{SSR}=1.1156\times10^{11}\)</li>
+                <li class="mark-red">\(\mathrm{SSE}=2.7704\times10^{11}\)</li>
+                <li class="mark-blue">\(\mathrm{MSR}=1.1156\times10^{11}\)</li>
+                <li class="mark-purple">\(\mathrm{MSE}=5.0927\times10^8\)</li>
+                <li class="mark-pink">\(F=219.06\)</li>
+                <li class="mark-teal">\(R^2\approx0.29\), calculated below the output</li>
+              </ul>
+              <p>SST and \(R^2\) are not printed in this ANOVA output: calculate \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\), then \(R^2=\dfrac{\mathrm{SSR}}{\mathrm{SST}}\). The displayed values are rounded.</p>
+            </figure>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

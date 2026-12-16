@@ -1,7 +1,7 @@
 # statistics-learning
 
-A simple statistics learning website with separate pages for Probability, the
-Central Limit Theorem, and practice questions.
+A simple statistics learning website with separate pages for Probability, Bayes'
+Theorem, the Central Limit Theorem, Confidence Intervals, Regression, and practice questions.
 
 ## Preview locally
 

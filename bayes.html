@@ -27,6 +27,7 @@
           <a href="./bayes.html" aria-current="page">Bayes Theorem</a>
           <a href="./clt.html">CLT</a>
           <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./regression.html">Regression</a>
           <a href="./practice.html">Practice</a>
         </nav>
       </div>
@@ -43,7 +44,7 @@
       <section class="bayes-section page-width">
         <div class="theory-intro">
           <p class="eyebrow">From prior to posterior</p>
-          <h2>Two useful formulas</h2>
+          <h2>Useful formulas</h2>
         </div>
 
         <div class="bayes-formula-grid">
@@ -60,25 +61,41 @@
               P(B)=\sum_{i=1}^{n}P(B\mid A_i)P(A_i)
             \]</div>
             <p>If \(A_1,\ldots,A_n\) are mutually exclusive and exhaustive events with positive probabilities, sum the probability of \(B\) across all possible cases.</p>
+            <p>For two states, \(A\) and its complement \(A^c\):</p>
+            <div class="formula-expression">\[
+              P(B)=P(B\mid A)P(A)+P(B\mid A^c)P(A^c)
+            \]</div>
+          </article>
+          <article class="formula-card">
+            <span class="formula-name">Independence</span>
+            <div class="formula-expression">\[
+              P(A\cap B)=P(A)P(B)
+            \]</div>
+            <p>Events \(A\) and \(B\) are independent when this equality holds. If \(P(B)&gt;0\), equivalently \(P(A\mid B)=P(A)\).</p>
+          </article>
+          <article class="formula-card">
+            <span class="formula-name">Conditional independence given \(C\)</span>
+            <div class="formula-expression">\[
+              P(A\cap B\mid C)=P(A\mid C)P(B\mid C)
+            \]</div>
+            <p>For \(P(C)&gt;0\), this equality means \(A\) and \(B\) are independent given \(C\). If \(P(B\cap C)&gt;0\), equivalently \(P(A\mid B,C)=P(A\mid C)\). Independence and conditional independence do not generally imply each other.</p>
           </article>
         </div>
 
         <section class="bayes-example" aria-labelledby="bayes-example-title">
           <p class="eyebrow">Worked example</p>
-          <h2 id="bayes-example-title">A customer's purchase decisions</h2>
-          <details class="sample-solution bayes-exercise">
-            <summary>
-              <span class="bayes-prompt">
-                <strong>A new customer has a 0.40 prior probability of being High-type.</strong>
-                <span>A High-type customer buys with probability 0.80; a Low-type customer buys with probability 0.10. On the first visit, the customer does not buy (\(X_1=0\)). What is the updated probability that they are High-type?</span>
-                <span>On the second visit, the customer buys (\(X_2=1\)). What is the updated probability after both decisions?</span>
-              </span>
-              <span class="summary-action">Solution</span>
+          <h2 id="bayes-example-title">1. A customer's purchase decisions</h2>
+          <div class="bayes-exercise">
+            <div class="bayes-prompt bayes-context">
+              <strong>A new customer has a 0.40 prior probability of being High-type.</strong>
+              <span>A High-type customer buys with probability 0.80; a Low-type customer buys with probability 0.10. Let \(H\) and \(L\) denote High-type and Low-type. Assume the decisions on the two visits are independent conditional on the customer's type, with the same purchase probabilities on each visit.</span>
+            </div>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">Decision tree (contains path probabilities)</span>
+                <span class="summary-action">Show</span>
             </summary>
             <div class="example-content bayes-solution">
-              <p>Let \(H\) and \(L\) denote High-type and Low-type. Assume the decisions on the two visits are independent conditional on the customer's type, with the same purchase probabilities on each visit.</p>
-
-              <h3>Decision tree</h3>
               <p>Read from left to right. Multiply along a path to get its joint probability. Branches after a purchase on the first visit are omitted because they do not match the evidence.</p>
               <div class="bayes-tree-scroll">
                 <svg class="bayes-tree" viewBox="0 0 1060 420" role="img" aria-labelledby="tree-title tree-description">
@@ -119,134 +136,76 @@
                 </svg>
               </div>
               <p class="bayes-tree-note">Gold paths match the observations; * indicates a first-visit purchase, so the path is not continued.</p>
-
-              <h3>1. After the first visit: no purchase</h3>
-              <p>By the law of total probability, \(P(X_1=0)=0.20(0.40)+0.90(0.60)=0.62\). Bayes' theorem gives:</p>
+            </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">a) On the first visit, the customer does not buy (\(X_1=0\)). What is the updated probability that they are High-type?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Bayes' theorem and the law of total probability give:</p>
+              <div class="step-formula">\[
+                P(H\mid X_1=0)=
+                \frac{P(X_1=0\mid H)P(H)}
+                {P(X_1=0\mid H)P(H)+P(X_1=0\mid L)P(L)}
+              \]</div>
+              <p>Substituting the probabilities, \(P(X_1=0)=0.20(0.40)+0.90(0.60)=0.62\):</p>
               <div class="step-formula">\[
                 P(H\mid X_1=0)=\frac{0.20(0.40)}{0.20(0.40)+0.90(0.60)}
                 =\frac{0.08}{0.62}\approx 0.1290
               \]</div>
               <p>The probability of High-type falls to approximately <strong>12.90%</strong>.</p>
-
-              <h3>2. After the second visit: a purchase</h3>
-              <p>Use the first posterior as the new prior. The probability of a purchase, given the first skip, is \(0.80(0.1290)+0.10(0.8710)\). Using the unrounded posterior:</p>
+              </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">b) On the second visit, the customer buys (\(X_2=1\)). What is the updated probability after both decisions?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Apply Bayes' theorem to both observations, using the law of total probability for the denominator:</p>
+              <div class="step-formula">\[
+                P(H\mid X_1=0,X_2=1)=
+                \frac{P(X_1=0,X_2=1\mid H)P(H)}
+                {P(X_1=0,X_2=1)}
+              \]</div>
+              <p>Because the two decisions are independent given the customer's type, \(P(X_1=0,X_2=1\mid H)=P(X_1=0\mid H)P(X_2=1\mid H)\), and the same factorization holds for \(L\). Expanding the denominator over both types gives:</p>
+              <div class="step-formula">\[
+                P(H\mid X_1=0,X_2=1)=
+                \frac{P(X_1=0\mid H)P(X_2=1\mid H)P(H)}
+                {\substack{P(X_1=0\mid H)P(X_2=1\mid H)P(H)\\
+                {}+P(X_1=0\mid L)P(X_2=1\mid L)P(L)}}
+              \]</div>
+              <p>Substituting the probabilities:</p>
               <div class="step-formula">\[
                 P(H\mid X_1=0,X_2=1)
-                =\frac{0.80(0.08/0.62)}{0.80(0.08/0.62)+0.10(0.54/0.62)}
+                =\frac{0.20(0.80)(0.40)}{0.20(0.80)(0.40)+0.90(0.10)(0.60)}
                 =\frac{0.064}{0.064+0.054}\approx 0.5424
               \]</div>
               <p class="example-answer">After both decisions, the probability of High-type is approximately 54.24%.</p>
               <p>The purchase is eight times as likely for a High-type customer as for a Low-type customer. It outweighs the earlier skip, raising the posterior above the original 40% prior.</p>
             </div>
-          </details>
-        </section>
-
-        <section class="bayes-example" aria-labelledby="bayes-test-title">
-          <p class="eyebrow">Worked example</p>
-          <h2 id="bayes-test-title">A positive disease test</h2>
-          <details class="sample-solution bayes-exercise">
-            <summary>
-              <span class="bayes-prompt">
-                <strong>A disease has a 0.20 base rate in the population.</strong>
-                <span>A test has 87% sensitivity: \(P(T=+\mid D)=0.87\). Its false positive rate is 4%: \(P(T=+\mid D^c)=0.04\), where \(D\) means the person has the disease.</span>
-                <span>a) A randomly selected person tests positive. What is the probability that they have the disease?</span>
-                <span>b) The same person tests positive again. Assuming the two test results are independent conditional on disease status, what is the probability that they have the disease after both results?</span>
-                <span>c) Bonus: What is the probability that the second test is positive, given that the first test was positive?</span>
-              </span>
-              <span class="summary-action">Solution</span>
-            </summary>
-            <div class="example-content bayes-solution">
-              <p>Let \(D\) denote having the disease and \(D^c\) not having it. The prior probabilities are \(P(D)=0.20\) and \(P(D^c)=0.80\). The second test has the same sensitivity and false positive rate as the first, and the results are independent given disease status.</p>
-
-              <h3>Decision tree</h3>
-              <p>Read from left to right and multiply along each path. Branches after a negative first test are omitted because the questions condition on a positive first test.</p>
-              <div class="bayes-tree-scroll">
-                <svg class="bayes-tree" viewBox="0 0 1060 420" role="img" aria-labelledby="test-tree-title test-tree-description">
-                  <title id="test-tree-title">Disease status and test result tree</title>
-                  <desc id="test-tree-description">A person has the disease with probability 0.20 or does not with probability 0.80. Given disease, each test is positive with probability 0.87; without disease, each is positive with probability 0.04. After a positive first test, the paths to a positive second test have joint probabilities 0.15138 with disease and 0.00128 without disease.</desc>
-                  <g class="tree-lines">
-                    <path d="M95 210 L245 100 M95 210 L245 320"/>
-                    <path d="M345 100 L500 55 M345 100 L500 155 M345 320 L500 265 M345 320 L500 365"/>
-                    <path d="M575 55 L755 25 M575 55 L755 90 M575 265 L755 235 M575 265 L755 300"/>
-                  </g>
-                  <g class="tree-observed">
-                    <path d="M95 210 L245 100 L345 100 L500 55 L575 55 L755 25"/>
-                    <path d="M95 210 L245 320 L345 320 L500 265 L575 265 L755 235"/>
-                  </g>
-                  <g class="tree-labels">
-                    <text x="130" y="140">0.20</text><text x="130" y="290">0.80</text>
-                    <text x="393" y="65">0.87</text><text x="393" y="145">0.13</text>
-                    <text x="393" y="280">0.04</text><text x="393" y="360">0.96</text>
-                    <text x="640" y="28">0.87</text><text x="640" y="88">0.13</text>
-                    <text x="640" y="238">0.04</text><text x="640" y="298">0.96</text>
-                  </g>
-                  <g class="tree-node-backgrounds">
-                    <rect x="245" y="88" width="100" height="24"/><rect x="245" y="308" width="100" height="24"/>
-                    <rect x="500" y="43" width="75" height="24"/><rect x="500" y="253" width="75" height="24"/>
-                  </g>
-                  <g class="tree-nodes">
-                    <text x="5" y="215">Person</text>
-                    <text x="250" y="105">Disease</text><text x="250" y="325">No disease</text>
-                    <text x="505" y="60">Positive</text><text x="505" y="160">Negative*</text>
-                    <text x="505" y="270">Positive</text><text x="505" y="370">Negative*</text>
-                    <text x="760" y="30">Positive → 0.15138</text><text x="760" y="95">Negative</text>
-                    <text x="760" y="240">Positive → 0.00128</text><text x="760" y="305">Negative</text>
-                  </g>
-                  <g class="tree-headings">
-                    <text x="5" y="405">START</text><text x="250" y="405">DISEASE STATUS</text>
-                    <text x="505" y="405">FIRST TEST</text><text x="760" y="405">SECOND TEST</text>
-                  </g>
-                </svg>
-              </div>
-              <p class="bayes-tree-note">Gold paths correspond to two positive results; * indicates a negative first test, so the path is not continued.</p>
-
-              <h3>a) Probability of disease after one positive test</h3>
-              <p>By the law of total probability, \(P(T_1=+)=0.87(0.20)+0.04(0.80)=0.206\). Applying Bayes' theorem:</p>
-              <div class="step-formula">\[
-                P(D\mid T_1=+)
-                =\frac{0.87(0.20)}{0.87(0.20)+0.04(0.80)}
-                =\frac{0.174}{0.206}\approx 0.8447
-              \]</div>
-              <p class="example-answer">After one positive test, the probability of disease is approximately 84.47%.</p>
-
-              <h3>b) Probability of disease after two positive tests</h3>
-              <p>Conditional independence lets us multiply the two test probabilities within each disease-status group. The two positive paths have joint probabilities \(0.20(0.87)^2=0.15138\) and \(0.80(0.04)^2=0.00128\).</p>
-              <div class="step-formula">\[
-                P(D\mid T_1=+,T_2=+)
-                =\frac{0.20(0.87)^2}{0.20(0.87)^2+0.80(0.04)^2}
-                =\frac{0.15138}{0.15266}\approx 0.9916
-              \]</div>
-              <p class="example-answer">After two positive tests, the probability of disease is approximately 99.16%.</p>
-
-              <h3>c) Probability of a second positive test given the first</h3>
-              <p>The probability of two positive results is the sum of the two gold path probabilities: \(P(T_1=+,T_2=+)=0.15138+0.00128=0.15266\). Therefore:</p>
-              <div class="step-formula">\[
-                P(T_2=+\mid T_1=+)
-                =\frac{P(T_1=+,T_2=+)}{P(T_1=+)}
-                =\frac{0.15266}{0.206}\approx 0.7411
-              \]</div>
-              <p class="example-answer">Given a positive first test, the probability of a positive second test is approximately 74.11%.</p>
-            </div>
-          </details>
+            </details>
+          </div>
         </section>
 
         <section class="bayes-example" aria-labelledby="bayes-segment-title">
           <p class="eyebrow">Worked example</p>
-          <h2 id="bayes-segment-title">Identifying a customer segment</h2>
-          <details class="sample-solution bayes-exercise">
-            <summary>
-              <span class="bayes-prompt">
-                <strong>An online store divides its customers into two hidden segments: loyal and occasional.</strong>
-                <span>30% of customers are loyal and 70% are occasional. A loyal customer clicks a promotional email with probability 0.60 and makes a purchase with probability 0.50. For an occasional customer, these probabilities are 0.20 and 0.10, respectively.</span>
-                <span>Assume each customer's segment remains fixed and that clicking and purchasing are independent conditional on their segment. A randomly selected customer clicks the email and then makes a purchase.</span>
-                <span>a) What is the probability that the customer is loyal after observing the click? b) What is the probability after observing both the click and the purchase?</span>
-              </span>
-              <span class="summary-action">Solution</span>
-            </summary>
-            <div class="example-content bayes-solution">
-              <p>Let \(L\) denote a loyal customer, \(O\) an occasional customer, \(C\) a click, and \(B\) a purchase.</p>
-
-              <h3>Decision tree</h3>
+          <h2 id="bayes-segment-title">2. Identifying a customer segment</h2>
+          <div class="bayes-exercise">
+            <div class="bayes-prompt bayes-context">
+              <strong>An online store divides its customers into two hidden segments: loyal and occasional.</strong>
+              <span>30% of customers are loyal and 70% are occasional. A loyal customer clicks a promotional email with probability 0.60 and makes a purchase with probability 0.50. For an occasional customer, these probabilities are 0.20 and 0.10, respectively.</span>
+              <span>Assume each customer's segment remains fixed and that clicking and purchasing are independent conditional on their segment. A randomly selected customer clicks the email and then makes a purchase.</span>
+              <span>Let \(L\) denote a loyal customer, \(O\) an occasional customer, \(C\) a click, and \(B\) a purchase.</span>
+            </div>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">Decision tree (contains path probabilities)</span>
+                <span class="summary-action">Show</span>
+              </summary>
+              <div class="example-content bayes-solution">
               <p>Read from left to right and multiply along each path. Branches after no click are omitted because they do not match the observed click.</p>
               <div class="bayes-tree-scroll">
                 <svg class="bayes-tree" viewBox="0 0 1060 420" role="img" aria-labelledby="segment-tree-title segment-tree-description">
@@ -287,23 +246,166 @@
                 </svg>
               </div>
               <p class="bayes-tree-note">Gold paths match both observations; * indicates no click, so the path is not continued.</p>
-
-              <h3>a) After the click</h3>
-              <p>The click paths have probabilities \(P(L,C)=0.30(0.60)=0.18\) and \(P(O,C)=0.70(0.20)=0.14\). Bayes' theorem gives:</p>
+              </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">a) What is the probability that the customer is loyal after observing the click?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Bayes' theorem and the law of total probability give:</p>
+              <div class="step-formula">\[
+                P(L\mid C)=\frac{P(C\mid L)P(L)}
+                {P(C\mid L)P(L)+P(C\mid O)P(O)}
+              \]</div>
+              <p>The click paths have probabilities \(P(L,C)=0.30(0.60)=0.18\) and \(P(O,C)=0.70(0.20)=0.14\). Substituting:</p>
               <div class="step-formula">\[
                 P(L\mid C)=\frac{0.18}{0.18+0.14}=0.5625
               \]</div>
               <p class="example-answer">After the click, the probability of the loyal segment is 56.25%.</p>
-
-              <h3>b) After the click and purchase</h3>
-              <p>Conditional independence allows us to multiply the click and purchase probabilities within each segment. The two matching paths have probabilities \(0.30(0.60)(0.50)=0.09\) and \(0.70(0.20)(0.10)=0.014\).</p>
+              </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">b) What is the probability that the customer is loyal after observing both the click and the purchase?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Conditional independence allows us to multiply the click and purchase probabilities within each segment:</p>
+              <div class="step-formula">\[
+                P(L\mid C,B)=\frac{P(L)P(C\mid L)P(B\mid L)}
+                {P(L)P(C\mid L)P(B\mid L)+P(O)P(C\mid O)P(B\mid O)}
+              \]</div>
+              <p>The two matching paths have probabilities \(0.30(0.60)(0.50)=0.09\) and \(0.70(0.20)(0.10)=0.014\). Substituting:</p>
               <div class="step-formula">\[
                 P(L\mid C,B)=\frac{0.09}{0.09+0.014}\approx 0.8654
               \]</div>
               <p class="example-answer">After both observations, the probability of the loyal segment is approximately 86.54%.</p>
               <p>Both observations are more likely for loyal customers, so each increases the probability of that segment.</p>
             </div>
-          </details>
+            </details>
+          </div>
+        </section>
+
+        <section class="bayes-example" aria-labelledby="bayes-test-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="bayes-test-title">3. A positive disease test</h2>
+          <div class="bayes-exercise">
+            <div class="bayes-prompt bayes-context">
+              <strong>A disease has a 0.20 base rate in the population.</strong>
+              <span>A test has 87% sensitivity: \(P(T=+\mid D)=0.87\). Its false positive rate is 4%: \(P(T=+\mid D^c)=0.04\), where \(D\) means the person has the disease and \(D^c\) means they do not.</span>
+              <span>The second test has the same sensitivity and false positive rate as the first, and the test results are independent conditional on disease status.</span>
+            </div>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">Decision tree (contains path probabilities)</span>
+                <span class="summary-action">Show</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Read from left to right and multiply along each path. Branches after a negative first test are omitted because the questions condition on a positive first test.</p>
+              <div class="bayes-tree-scroll">
+                <svg class="bayes-tree" viewBox="0 0 1060 420" role="img" aria-labelledby="test-tree-title test-tree-description">
+                  <title id="test-tree-title">Disease status and test result tree</title>
+                  <desc id="test-tree-description">A person has the disease with probability 0.20 or does not with probability 0.80. Given disease, each test is positive with probability 0.87; without disease, each is positive with probability 0.04. After a positive first test, the paths to a positive second test have joint probabilities 0.15138 with disease and 0.00128 without disease.</desc>
+                  <g class="tree-lines">
+                    <path d="M95 210 L245 100 M95 210 L245 320"/>
+                    <path d="M345 100 L500 55 M345 100 L500 155 M345 320 L500 265 M345 320 L500 365"/>
+                    <path d="M575 55 L755 25 M575 55 L755 90 M575 265 L755 235 M575 265 L755 300"/>
+                  </g>
+                  <g class="tree-observed">
+                    <path d="M95 210 L245 100 L345 100 L500 55 L575 55 L755 25"/>
+                    <path d="M95 210 L245 320 L345 320 L500 265 L575 265 L755 235"/>
+                  </g>
+                  <g class="tree-labels">
+                    <text x="130" y="140">0.20</text><text x="130" y="290">0.80</text>
+                    <text x="393" y="65">0.87</text><text x="393" y="145">0.13</text>
+                    <text x="393" y="280">0.04</text><text x="393" y="360">0.96</text>
+                    <text x="640" y="28">0.87</text><text x="640" y="88">0.13</text>
+                    <text x="640" y="238">0.04</text><text x="640" y="298">0.96</text>
+                  </g>
+                  <g class="tree-node-backgrounds">
+                    <rect x="245" y="88" width="100" height="24"/><rect x="245" y="308" width="100" height="24"/>
+                    <rect x="500" y="43" width="75" height="24"/><rect x="500" y="253" width="75" height="24"/>
+                  </g>
+                  <g class="tree-nodes">
+                    <text x="5" y="215">Person</text>
+                    <text x="250" y="105">Disease</text><text x="250" y="325">No disease</text>
+                    <text x="505" y="60">Positive</text><text x="505" y="160">Negative*</text>
+                    <text x="505" y="270">Positive</text><text x="505" y="370">Negative*</text>
+                    <text x="760" y="30">Positive → 0.15138</text><text x="760" y="95">Negative</text>
+                    <text x="760" y="240">Positive → 0.00128</text><text x="760" y="305">Negative</text>
+                  </g>
+                  <g class="tree-headings">
+                    <text x="5" y="405">START</text><text x="250" y="405">DISEASE STATUS</text>
+                    <text x="505" y="405">FIRST TEST</text><text x="760" y="405">SECOND TEST</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="bayes-tree-note">Gold paths correspond to two positive results; * indicates a negative first test, so the path is not continued.</p>
+              </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">a) A randomly selected person tests positive. What is the probability that they have the disease?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Applying Bayes' theorem and the law of total probability:</p>
+              <div class="step-formula">\[
+                P(D\mid T_1=+)=
+                \frac{P(T_1=+\mid D)P(D)}
+                {P(T_1=+\mid D)P(D)+P(T_1=+\mid D^c)P(D^c)}
+              \]</div>
+              <p>Substituting the probabilities, \(P(T_1=+)=0.87(0.20)+0.04(0.80)=0.206\):</p>
+              <div class="step-formula">\[
+                P(D\mid T_1=+)
+                =\frac{0.87(0.20)}{0.87(0.20)+0.04(0.80)}
+                =\frac{0.174}{0.206}\approx 0.8447
+              \]</div>
+              <p class="example-answer">After one positive test, the probability of disease is approximately 84.47%.</p>
+              </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">b) The same person tests positive again. What is the probability that they have the disease after both results?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>Use the first posterior as the new prior. Conditional independence gives:</p>
+              <div class="step-formula">\[
+                P(D\mid T_1=+,T_2=+)=
+                \frac{P(T_2=+\mid D)P(D\mid T_1=+)}
+                {P(T_2=+\mid D)P(D\mid T_1=+)+P(T_2=+\mid D^c)P(D^c\mid T_1=+)}
+              \]</div>
+              <p>The two positive paths have joint probabilities \(0.20(0.87)^2=0.15138\) and \(0.80(0.04)^2=0.00128\). Using these equivalent path probabilities:</p>
+              <div class="step-formula">\[
+                P(D\mid T_1=+,T_2=+)
+                =\frac{0.20(0.87)^2}{0.20(0.87)^2+0.80(0.04)^2}
+                =\frac{0.15138}{0.15266}\approx 0.9916
+              \]</div>
+              <p class="example-answer">After two positive tests, the probability of disease is approximately 99.16%.</p>
+              </div>
+            </details>
+            <details class="sample-solution bayes-part">
+              <summary>
+                <span class="bayes-prompt">c) Bonus: What is the probability that the second test is positive, given that the first test was positive?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content bayes-solution">
+              <p>By the definition of conditional probability:</p>
+              <div class="step-formula">\[
+                P(T_2=+\mid T_1=+)=\frac{P(T_1=+,T_2=+)}{P(T_1=+)}
+              \]</div>
+              <p>The probability of two positive results is the sum of the two gold path probabilities: \(P(T_1=+,T_2=+)=0.15138+0.00128=0.15266\). By the law of total probability, \(P(T_1=+)=0.87(0.20)+0.04(0.80)=0.206\). Therefore:</p>
+              <div class="step-formula">\[
+                P(T_2=+\mid T_1=+)
+                =\frac{0.15266}{0.206}\approx 0.7411
+              \]</div>
+              <p class="example-answer">Given a positive first test, the probability of a positive second test is approximately 74.11%.</p>
+            </div>
+            </details>
+          </div>
         </section>
       </section>
     </main>
