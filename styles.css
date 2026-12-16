@@ -1356,6 +1356,129 @@ input[type="range"]:focus-visible {
   line-height: 1.7;
 }
 
+.bayes-section {
+  padding-block: 54px 80px;
+}
+
+.bayes-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bayes-formula-grid .formula-card {
+  min-width: 0;
+}
+
+.bayes-example {
+  margin-top: 60px;
+}
+
+.bayes-example h2 {
+  color: var(--navy-900);
+  font-size: clamp(28px, 4vw, 39px);
+  letter-spacing: -1.7px;
+}
+
+.bayes-exercise {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue-500);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.bayes-exercise summary {
+  align-items: flex-start;
+}
+
+.bayes-exercise summary:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: -3px;
+}
+
+.bayes-prompt {
+  display: grid;
+  gap: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.bayes-prompt strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+}
+
+.bayes-exercise .summary-action {
+  flex-shrink: 0;
+}
+
+.bayes-solution {
+  font-size: 13px;
+}
+
+.bayes-solution h3 {
+  margin: 27px 0 8px;
+  color: var(--navy-900);
+  font-size: 16px;
+}
+
+.bayes-tree-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.bayes-tree {
+  min-width: 800px;
+  width: 100%;
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+}
+
+.tree-lines,
+.tree-observed {
+  fill: none;
+  stroke: #b7c8da;
+  stroke-width: 2;
+}
+
+.tree-observed {
+  stroke: var(--gold-500);
+  stroke-width: 3;
+}
+
+.tree-labels {
+  fill: var(--navy-700);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tree-nodes {
+  fill: var(--navy-900);
+  font-weight: 700;
+}
+
+.tree-node-backgrounds {
+  fill: var(--surface);
+}
+
+.tree-headings {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.bayes-solution .bayes-tree-note {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
 @media (max-width: 760px) {
   .nav-wrap {
     padding-block: 14px;
@@ -1444,7 +1567,8 @@ input[type="range"]:focus-visible {
     gap: 9px;
   }
 
-  .formula-grid {
+  .formula-grid,
+  .bayes-formula-grid {
     grid-template-columns: 1fr;
   }
 
