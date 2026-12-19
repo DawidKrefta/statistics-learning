@@ -1360,24 +1360,28 @@ input[type="range"]:focus-visible {
 }
 
 .bayes-section,
-.regression-section {
+.regression-section,
+.markov-section {
   padding-block: 54px 80px;
 }
 
 .bayes-formula-grid,
-.regression-formula-grid {
+.regression-formula-grid,
+.markov-formula-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .bayes-formula-grid .formula-card,
-.regression-formula-grid .formula-card {
+.regression-formula-grid .formula-card,
+.markov-formula-grid .formula-card {
   min-width: 0;
 }
 
 .bayes-formula-grid .formula-expression,
-.regression-formula-grid .formula-expression {
+.regression-formula-grid .formula-expression,
+.markov-formula-grid .formula-expression {
   font-size: clamp(18px, 2.5vw, 22px);
 }
 
@@ -1404,6 +1408,160 @@ input[type="range"]:focus-visible {
 
 .bayes-example {
   margin-top: 60px;
+}
+
+.markov-block + .markov-block {
+  margin-top: 60px;
+}
+
+.markov-note-card {
+  min-height: 0;
+  margin-top: 14px;
+}
+
+.markov-note-card h3 {
+  margin-bottom: 10px;
+  color: var(--navy-900);
+  font-size: 16px;
+}
+
+.markov-note-card .formula-expression {
+  font-size: clamp(16px, 2.5vw, 22px);
+}
+
+.markov-note-card p + p {
+  margin-top: 10px;
+}
+
+.markov-exercise {
+  margin-top: 20px;
+}
+
+.markov-exercise .formula-expression {
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+.markov-note-card ol {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.markov-matrix-grid,
+.markov-graph-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.markov-matrix-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.markov-matrix-card .formula-expression {
+  align-self: stretch;
+  overflow-x: auto;
+  font-size: clamp(14px, 1.6vw, 17px);
+}
+
+.markov-matrix-card p {
+  margin-top: 12px;
+}
+
+.markov-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.markov-badge-yes {
+  background: #dff3e7;
+  color: #08733c;
+}
+
+.markov-badge-no {
+  background: #fbe3e0;
+  color: #b42318;
+}
+
+.markov-graph-note {
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.markov-graph-card {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue-500);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.markov-graph-card-aperiodic {
+  border-top-color: #08733c;
+  background: #f4fbf7;
+}
+
+.markov-graph-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.markov-graph-card figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.markov-graph-math {
+  max-width: 100%;
+  color: var(--navy-900);
+  font-size: 14px;
+}
+
+.markov-edge {
+  fill: none;
+  stroke: var(--navy-700);
+  stroke-width: 2;
+}
+
+.markov-arrowhead {
+  fill: var(--navy-700);
+}
+
+.markov-node {
+  fill: var(--white);
+  stroke: var(--navy-700);
+  stroke-width: 2;
+}
+
+.markov-node-focus {
+  fill: var(--blue-500);
+}
+
+.markov-node-label {
+  fill: var(--navy-900);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.markov-node-label-focus {
+  fill: var(--white);
 }
 
 .regression-example + .regression-example,
@@ -1729,7 +1887,10 @@ input[type="range"]:focus-visible {
 
   .formula-grid,
   .bayes-formula-grid,
-  .regression-formula-grid {
+  .regression-formula-grid,
+  .markov-formula-grid,
+  .markov-matrix-grid,
+  .markov-graph-grid {
     grid-template-columns: 1fr;
   }
 

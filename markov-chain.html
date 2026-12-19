@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Short notes on stationary distributions, irreducibility and periodicity of Markov chains.">
+    <title>Markov Chain — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./regression.html">Regression</a>
+          <a href="./markov-chain.html" aria-current="page">Markov Chain</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Markov Chain</h1>
+          <p class="page-intro-description">Stationary distributions, irreducibility and periodicity of a finite Markov chain.</p>
+        </div>
+      </section>
+
+      <section class="markov-section page-width">
+        <section class="markov-block" aria-labelledby="markov-stationary-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="markov-stationary-title">Stationary distribution</h2>
+            <p>Let \(P=(p_{ij})\) be the transition matrix of a finite chain, where \(p_{ij}=P(X_{n+1}=j\mid X_n=i)\) and each row sums to 1. A row vector \(\pi\) is stationary if:</p>
+          </div>
+          <div class="markov-formula-grid">
+            <article class="formula-card">
+              <span class="formula-name">Stationary equation</span>
+              <div class="formula-expression">\[
+                \pi P=\pi
+              \]</div>
+              <p>If \(X_0\sim\pi\), then \(X_n\sim\pi\) for every \(n\): the distribution no longer changes.</p>
+            </article>
+            <article class="formula-card formula-card-highlight">
+              <span class="formula-name">Distribution conditions</span>
+              <div class="formula-expression">\[
+                \sum_i\pi_i=1,\qquad \pi_i\ge 0
+              \]</div>
+              <p>\(\pi P=\pi\) alone is not enough, because it only fixes \(\pi\) up to a multiple; add the sum condition.</p>
+            </article>
+          </div>
+          <article class="formula-card markov-note-card">
+            <h3>Two-state example</h3>
+            <p>Let \(P=\begin{pmatrix}0.9&amp;0.1\\0.5&amp;0.5\end{pmatrix}\) and \(\pi=(\pi_1,\pi_2)\). The first coordinate of \(\pi P=\pi\) gives:</p>
+            <div class="formula-expression">\[
+              \begin{aligned}
+                0.9\pi_1+0.5\pi_2&amp;=\pi_1\\
+                0.1\pi_1&amp;=0.5\pi_2
+              \end{aligned}
+            \]</div>
+            <p>With \(\pi_1+\pi_2=1\), we get \(\pi_2=\dfrac{1}{5}\pi_1\), so \(\pi_1=\dfrac{5}{6}\) and \(\pi_2=\dfrac{1}{6}\).</p>
+            <p>For an irreducible finite chain, the stationary distribution exists and is unique. If the chain is also aperiodic, \(P^n\) converges to a matrix whose rows are all equal to \(\pi\).</p>
+          </article>
+        </section>
+
+        <section class="markov-block" aria-labelledby="markov-irreducibility-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="markov-irreducibility-title">Irreducibility</h2>
+            <p>A chain is irreducible if every state can be reached from every other state: for all \(i,j\) there is some \(n\ge 1\) with \(p_n(i,j)&gt;0\), where \(p_n(i,j)\) is the \((i,j)\) entry of \(P^n\). Zeros in \(P\) are fine as long as they disappear in some power of \(P\).</p>
+          </div>
+          <div class="markov-matrix-grid">
+            <article class="formula-card markov-matrix-card">
+              <span class="formula-name">All entries positive</span>
+              <div class="formula-expression">\[
+                P=\begin{pmatrix}0.5&amp;0.5\\0.3&amp;0.7\end{pmatrix}
+              \]</div>
+              <span class="markov-badge markov-badge-yes">Irreducible</span>
+              <p>Every state reaches every other state in one step, so \(p_1(i,j)&gt;0\) for all \(i,j\). Nothing to reduce.</p>
+            </article>
+            <article class="formula-card markov-matrix-card">
+              <span class="formula-name">A zero that disappears</span>
+              <div class="formula-expression">\[
+                P=\begin{pmatrix}0&amp;1\\\frac{1}{2}&amp;\frac{1}{2}\end{pmatrix}
+                \quad
+                P^2=\begin{pmatrix}\frac{1}{2}&amp;\frac{1}{2}\\\frac{1}{4}&amp;\frac{3}{4}\end{pmatrix}
+              \]</div>
+              <span class="markov-badge markov-badge-yes">Irreducible</span>
+              <p>\(p_{11}=0\), but \(p_2(1,1)=\dfrac12&gt;0\): state 1 goes to 2 and then back to 1. After multiplying, the zero is gone.</p>
+            </article>
+            <article class="formula-card markov-matrix-card">
+              <span class="formula-name">A zero that stays</span>
+              <div class="formula-expression">\[
+                P=\begin{pmatrix}\frac{1}{2}&amp;\frac{1}{2}\\0&amp;1\end{pmatrix}
+                \quad
+                P^2=\begin{pmatrix}\frac{1}{4}&amp;\frac{3}{4}\\0&amp;1\end{pmatrix}
+              \]</div>
+              <span class="markov-badge markov-badge-no">Reducible</span>
+              <p>State 2 is absorbing, so \(p_n(2,1)=0\) for every \(n\). The zero never disappears: the chain can be reduced to the closed class \(\{2\}\).</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="markov-block" aria-labelledby="markov-periodicity-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="markov-periodicity-title">Periodicity</h2>
+            <p>The period of state \(i\) is the greatest common divisor of all possible return times:</p>
+          </div>
+          <article class="formula-card markov-note-card">
+            <div class="formula-expression">\[
+              d(i)=\gcd J_i,\qquad J_i=\{n\ge 1:\ p_n(i,i)&gt;0\}
+            \]</div>
+            <p>Every return to \(i\) happens in a multiple of \(d(i)\) steps. An irreducible chain is <strong>aperiodic</strong> if \(d(i)=1\) for all \(i\). In an irreducible chain all states have the same period. If \(p_{ii}&gt;0\) for some \(i\), then \(d(i)=1\), so the whole irreducible chain is aperiodic.</p>
+          </article>
+          <article class="formula-card formula-card-highlight markov-note-card">
+            <h3>How to check aperiodicity</h3>
+            <ol>
+              <li><strong>First check irreducibility.</strong> In an irreducible chain all states have the same period, so it is enough to find \(d(i)\) for any one state.</li>
+              <li><strong>Look for a self-loop:</strong> a positive diagonal entry \(p_{ii}&gt;0\) gives \(1\in J_i\), so \(d(i)=1\) and the irreducible chain is aperiodic.</li>
+              <li><strong>Otherwise, use return times:</strong> find the gcd of the possible return times to your chosen state, not just one return time. If the gcd is 1, the chain is aperiodic.</li>
+            </ol>
+            <p>One self-loop is enough: even if \(p_{jj}=0\) for another state, a positive diagonal entry can appear for it in a power \(P^n\). No self-loop does not mean periodic, as the third graph shows.</p>
+          </article>
+          <p class="markov-graph-note">Each arrow below is a transition with positive probability; state 1 is highlighted.</p>
+          <div class="markov-graph-grid">
+            <figure class="markov-graph-card">
+              <svg viewBox="0 0 240 160" role="img" aria-labelledby="graph-two-title graph-two-desc">
+                <title id="graph-two-title">Two-state chain</title>
+                <desc id="graph-two-desc">State 1 moves to state 2 and state 2 moves back to state 1.</desc>
+                <defs>
+                  <marker id="arrow-two" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M0 0 L10 5 L0 10 z" class="markov-arrowhead"></path>
+                  </marker>
+                </defs>
+                <path class="markov-edge" d="M76 68 Q120 36 164 68" marker-end="url(#arrow-two)"></path>
+                <path class="markov-edge" d="M164 92 Q120 124 76 92" marker-end="url(#arrow-two)"></path>
+                <circle class="markov-node markov-node-focus" cx="60" cy="80" r="20"></circle>
+                <circle class="markov-node" cx="180" cy="80" r="20"></circle>
+                <text class="markov-node-label markov-node-label-focus" x="60" y="85" text-anchor="middle">1</text>
+                <text class="markov-node-label" x="180" y="85" text-anchor="middle">2</text>
+              </svg>
+              <figcaption>
+                <span class="formula-name">2 states</span>
+                <div class="markov-graph-math">
+                  \(P=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)
+                </div>
+                <div class="markov-graph-math">
+                  \(J_1=\{2,4,6,\dots\}\)
+                </div>
+                <div class="markov-graph-math">
+                  \(d(1)=\gcd\{2,4,6,\dots\}=2\)
+                </div>
+                <span class="markov-badge markov-badge-no">Periodic</span>
+              </figcaption>
+            </figure>
+            <figure class="markov-graph-card">
+              <svg viewBox="0 0 240 160" role="img" aria-labelledby="graph-three-title graph-three-desc">
+                <title id="graph-three-title">Three-state cycle</title>
+                <desc id="graph-three-desc">State 1 moves to state 2, state 2 to state 3, and state 3 back to state 1.</desc>
+                <defs>
+                  <marker id="arrow-three" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M0 0 L10 5 L0 10 z" class="markov-arrowhead"></path>
+                  </marker>
+                </defs>
+                <line class="markov-edge" x1="56" y1="104" x2="104" y2="46" marker-end="url(#arrow-three)"></line>
+                <line class="markov-edge" x1="136" y1="46" x2="184" y2="104" marker-end="url(#arrow-three)"></line>
+                <line class="markov-edge" x1="164" y1="124" x2="76" y2="124" marker-end="url(#arrow-three)"></line>
+                <circle class="markov-node markov-node-focus" cx="50" cy="124" r="20"></circle>
+                <circle class="markov-node" cx="120" cy="34" r="20"></circle>
+                <circle class="markov-node" cx="190" cy="124" r="20"></circle>
+                <text class="markov-node-label markov-node-label-focus" x="50" y="129" text-anchor="middle">1</text>
+                <text class="markov-node-label" x="120" y="39" text-anchor="middle">2</text>
+                <text class="markov-node-label" x="190" y="129" text-anchor="middle">3</text>
+              </svg>
+              <figcaption>
+                <span class="formula-name">3 states</span>
+                <div class="markov-graph-math">
+                  \(P=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\1&amp;0&amp;0\end{pmatrix}\)
+                </div>
+                <div class="markov-graph-math">
+                  \(J_1=\{3,6,9,\dots\}\)
+                </div>
+                <div class="markov-graph-math">
+                  \(d(1)=\gcd\{3,6,9,\dots\}=3\)
+                </div>
+                <span class="markov-badge markov-badge-no">Periodic</span>
+              </figcaption>
+            </figure>
+            <figure class="markov-graph-card markov-graph-card-aperiodic">
+              <svg viewBox="0 0 240 160" role="img" aria-labelledby="graph-aperiodic-title graph-aperiodic-desc">
+                <title id="graph-aperiodic-title">Three-state chain with return times 2 and 3</title>
+                <desc id="graph-aperiodic-desc">State 1 moves to state 2. State 2 moves back to state 1 or on to state 3. State 3 moves to state 1.</desc>
+                <defs>
+                  <marker id="arrow-aperiodic" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M0 0 L10 5 L0 10 z" class="markov-arrowhead"></path>
+                  </marker>
+                </defs>
+                <line class="markov-edge" x1="57" y1="100" x2="102" y2="41" marker-end="url(#arrow-aperiodic)"></line>
+                <line class="markov-edge" x1="113" y1="50" x2="68" y2="108" marker-end="url(#arrow-aperiodic)"></line>
+                <line class="markov-edge" x1="132" y1="46" x2="178" y2="104" marker-end="url(#arrow-aperiodic)"></line>
+                <line class="markov-edge" x1="164" y1="124" x2="76" y2="124" marker-end="url(#arrow-aperiodic)"></line>
+                <circle class="markov-node markov-node-focus" cx="50" cy="124" r="20"></circle>
+                <circle class="markov-node" cx="120" cy="34" r="20"></circle>
+                <circle class="markov-node" cx="190" cy="124" r="20"></circle>
+                <text class="markov-node-label markov-node-label-focus" x="50" y="129" text-anchor="middle">1</text>
+                <text class="markov-node-label" x="120" y="39" text-anchor="middle">2</text>
+                <text class="markov-node-label" x="190" y="129" text-anchor="middle">3</text>
+              </svg>
+              <figcaption>
+                <span class="formula-name">3 states, two cycles</span>
+                <div class="markov-graph-math">
+                  \(P=\begin{pmatrix}0&amp;1&amp;0\\\frac{1}{2}&amp;0&amp;\frac{1}{2}\\1&amp;0&amp;0\end{pmatrix}\)
+                </div>
+                <div class="markov-graph-math">
+                  \(J_1=\{2,3,4,5,\dots\}\)
+                </div>
+                <div class="markov-graph-math">
+                  \(d(1)=\gcd\{2,3,4,\dots\}=1\)
+                </div>
+                <span class="markov-badge markov-badge-yes">Aperiodic</span>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="markov-graph-note">In the third chain state 1 can return in 2 steps (\(1\to2\to1\)) or in 3 steps (\(1\to2\to3\to1\)). Since \(\gcd(2,3)=1\) and the chain is irreducible, every state has \(d(i)=1\), so the chain is aperiodic.</p>
+        </section>
+
+        <section class="markov-block" aria-labelledby="markov-ergodic-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="markov-ergodic-title">Ergodic theorem</h2>
+            <p>If a finite chain is irreducible and aperiodic, then there is a unique stationary distribution \(\pi\), and the chain satisfies the ergodic theorem.</p>
+          </div>
+          <article class="formula-card formula-card-highlight markov-note-card">
+            <span class="formula-name">Convergence to \(\pi\)</span>
+            <div class="formula-expression">\[
+              \lim_{n\to\infty}p_n(i,j)=\pi_j\quad\text{for all } i,j
+            \]</div>
+            <p>Every row of \(P^n\) converges to \(\pi\): the starting state is forgotten. Irreducibility alone already gives a unique \(\pi\); aperiodicity is what makes \(P^n\) converge to it.</p>
+          </article>
+          <div class="regression-exercise markov-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Which condition is violated in each case?</strong>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) \(P=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\) has infinitely many stationary distributions.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p><strong>Irreducibility</strong> is violated: each state is absorbing, so state 2 is never reached from state 1 (\(p_n(1,2)=0\) for all \(n\)). Every \(\pi=(a,1-a)\) with \(0\le a\le1\) satisfies \(\pi P=\pi\). The chain is aperiodic, since \(p_{ii}=1&gt;0\).</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) \(P=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\) has a unique stationary distribution but is not ergodic.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p><strong>Aperiodicity</strong> is violated: the chain is irreducible, but \(J_1=\{2,4,6,\dots\}\), so \(d(1)=2\). The unique stationary distribution is:</p>
+                <div class="step-formula">\[
+                  \pi=\left(\frac{1}{2},\frac{1}{2}\right)
+                \]</div>
+                <p>But \(P^n\) alternates between \(\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\) and \(\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\), so \(p_n(i,j)\) does not converge to \(\pi_j\).</p>
+              </div>
+            </details>
+          </div>
+          <div class="regression-exercise markov-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Is the following transition matrix irreducible and aperiodic?</strong>
+              <div class="formula-expression">\[
+                P=\begin{pmatrix}
+                  0&amp;\frac{1}{2}&amp;\frac{1}{2}&amp;0\\
+                  \frac{1}{3}&amp;0&amp;0&amp;\frac{2}{3}\\
+                  1&amp;0&amp;0&amp;0\\
+                  0&amp;0&amp;1&amp;0
+                \end{pmatrix}
+              \]</div>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">Irreducible? Aperiodic?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p><strong>Irreducible: yes.</strong> The transitions with positive probability are \(1\to2,\ 1\to3,\ 2\to1,\ 2\to4,\ 3\to1,\ 4\to3\). The cycle \(1\to2\to4\to3\to1\) visits every state, so every state is reachable from every other.</p>
+                <p><strong>Aperiodic: no.</strong> The diagonal is all zeros, so there is no self-loop. The return times to state 1 are:</p>
+                <div class="step-formula">\[
+                  1\to2\to1:\ 2,\qquad 1\to3\to1:\ 2,\qquad 1\to2\to4\to3\to1:\ 4
+                \]</div>
+                <p>Every return takes an even number of steps, so \(d(1)=\gcd\{2,4,6,\dots\}=2\). The chain is irreducible but periodic with period 2, so the ergodic theorem does not apply; a unique stationary distribution still exists.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="markov-block" aria-labelledby="markov-hitting-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Worked example</p>
+            <h2 id="markov-hitting-title">Expected hitting time</h2>
+          </div>
+          <div class="regression-exercise markov-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Consider a Markov chain on \(S=\{1,2,3\}\) with transition matrix:</strong>
+              <div class="formula-expression">\[
+                P=\begin{pmatrix}
+                  0.5&amp;0.5&amp;0\\
+                  0.2&amp;0.5&amp;0.3\\
+                  0&amp;0&amp;1
+                \end{pmatrix}
+              \]</div>
+              <span>Let \(T_3=\min\{n\ge 0:X_n=3\}\). Find the expected hitting times \(k_1=E_1[T_3]\) and \(k_2=E_2[T_3]\) for the target set \(A=\{3\}\).</span>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">Find the expected number of steps to reach state 3.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p><strong>First-step analysis.</strong> Starting at the target takes no steps, so \(k_3=0\). From states 1 and 2, count the first step and then the expected remaining time:</p>
+                <div class="step-formula">\[
+                  \begin{aligned}
+                    k_1&amp;=1+0.5k_1+0.5k_2,\\
+                    k_2&amp;=1+0.2k_1+0.5k_2+0.3k_3.
+                  \end{aligned}
+                \]</div>
+                <p>Rearranging and using \(k_3=0\) gives:</p>
+                <div class="step-formula">\[
+                  k_1=k_2+2,\qquad -0.2k_1+0.5k_2=1.
+                \]</div>
+                <p><strong>Solve the system.</strong> Substitute \(k_1=k_2+2\) into the second equation:</p>
+                <div class="step-formula">\[
+                  -0.2(k_2+2)+0.5k_2=1
+                  \quad\Longrightarrow\quad 0.3k_2=1.4.
+                \]</div>
+                <div class="step-formula">\[
+                  k_2=\frac{14}{3},\qquad k_1=k_2+2=\frac{20}{3}.
+                \]</div>
+                <p>It takes an average of \(\dfrac{20}{3}\) steps from state 1 and \(\dfrac{14}{3}\) steps from state 2 to reach state 3.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
