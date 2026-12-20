@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A printable statistics formula sheet.">
+    <title>Cheatsheet — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        .site-header,
+        .page-intro {
+          display: none;
+        }
+
+        .cheatsheet-section {
+          width: 100%;
+          padding: 0;
+        }
+
+        .cheatsheet-section .theory-intro {
+          margin-bottom: 5mm;
+        }
+
+        .cheatsheet-section .theory-intro h2 {
+          font-size: 16pt;
+          letter-spacing: normal;
+        }
+
+        .cheatsheet-section .regression-reference-scroll {
+          overflow: visible;
+        }
+
+        .cheatsheet-section .regression-reference-table {
+          min-width: 0;
+          font-size: 10pt;
+        }
+
+        .cheatsheet-section .regression-reference-table th,
+        .cheatsheet-section .regression-reference-table td {
+          padding: 3mm;
+        }
+
+        .cheatsheet-section tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./regression.html">Regression</a>
+          <a href="./markov-chain.html">Markov Chain</a>
+          <a href="./mle.html">MLE</a>
+          <a href="./distribution.html">Distribution</a>
+          <a href="./cheatsheet.html" aria-current="page">Cheatsheet</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Cheatsheet</h1>
+          <p class="page-intro-description">A printable collection of exam formulas.</p>
+        </div>
+      </section>
+
+      <section class="distribution-section cheatsheet-section page-width" aria-labelledby="cheatsheet-title">
+        <div class="theory-intro">
+          <p class="eyebrow">Quick reference</p>
+          <h2 id="cheatsheet-title">Exam formula sheet</h2>
+        </div>
+        <div class="regression-reference-scroll">
+          <table class="regression-reference-table">
+            <thead>
+              <tr><th scope="col">Quantity</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Expected value (continuous)</th>
+                <td>\(\displaystyle E[X]=\int_{-\infty}^{\infty}x f_X(x)\,dx\), if \(\displaystyle\int_{-\infty}^{\infty}|x|f_X(x)\,dx&lt;\infty\).</td>
+              </tr>
+              <tr>
+                <th scope="row">Variance</th>
+                <td>\(\displaystyle \operatorname{Var}(X)=E[(X-\mu)^2]=E[X^2]-(E[X])^2\), where \(\mu=E[X]\) and \(E[X^2]&lt;\infty\).</td>
+              </tr>
+              <tr>
+                <th scope="row">Estimator bias</th>
+                <td>\(\displaystyle \operatorname{Bias}_{\theta}(\hat{\theta}_n)=E_{\theta}[\hat{\theta}_n]-\theta\). Unbiased if the bias is \(0\) for every \(\theta\).</td>
+              </tr>
+              <tr>
+                <th scope="row">Mean squared error</th>
+                <td>\(\displaystyle \operatorname{MSE}_{\theta}(\hat{\theta}_n)=E_{\theta}\!\left[(\hat{\theta}_n-\theta)^2\right]\)</td>
+              </tr>
+              <tr>
+                <th scope="row">Central Limit Theorem</th>
+                <td>\(\displaystyle \frac{\sqrt{n}(\bar X-\mu)}{\sigma}\xrightarrow{d}N(0,1)\) as \(n\to\infty\), for i.i.d. observations with mean \(\mu\) and finite variance \(0&lt;\sigma^2&lt;\infty\).</td>
+              </tr>
+              <tr>
+                <th scope="row">CI for \(\mu\), known \(\sigma\)</th>
+                <td>\(\displaystyle \bar x\pm z_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\). For an i.i.d. normal sample, \(z_{\frac{\alpha}{2}}\) has upper-tail probability \(\dfrac{\alpha}{2}\). For a 95% CI \([L,U]\): “We are 95% confident that the parameter \(\mu\) is captured between \(L\) and \(U\).”</td>
+              </tr>
+              <tr>
+                <th scope="row">CI for \(\mu_1-\mu_2\), known variances</th>
+                <td>\(\displaystyle \bar x-\bar y\pm z_{\frac{\alpha}{2}}\sqrt{\frac{\sigma_1^2}{n}+\frac{\sigma_2^2}{m}}\). For independent i.i.d. normal samples of sizes \(n\) and \(m\), with known population variances \(\sigma_1^2\) and \(\sigma_2^2\).</td>
+              </tr>
+              <tr>
+                <th scope="row">CI for \(\mu_1-\mu_2\), pooled \(t\)</th>
+                <td>
+                  \(\displaystyle \bar x-\bar y\pm t_{\frac{\alpha}{2},\,n+m-2}s_p\sqrt{\frac{1}{n}+\frac{1}{m}}\), where
+                  \(\displaystyle s_p=\sqrt{\frac{(n-1)s_x^2+(m-1)s_y^2}{n+m-2}}\).
+                  For independent i.i.d. normal samples with equal, unknown population variances; \(t_{\frac{\alpha}{2},\,n+m-2}\) has upper-tail probability \(\dfrac{\alpha}{2}\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">CI for Bernoulli \(p\)</th>
+                <td>\(\displaystyle \hat p\pm z_{\frac{\alpha}{2}}\sqrt{\frac{\hat p(1-\hat p)}{n}}\). Approximate Wald interval for i.i.d. Bernoulli observations, with \(\hat p=\dfrac{\text{successes}}{n}\). Rule of thumb: \(n\hat p\ge 10\) and \(n(1-\hat p)\ge 10\).</td>
+              </tr>
+              <tr>
+                <th scope="row">CI for variance \(\sigma^2\)</th>
+                <td>\(\displaystyle \left(\frac{(n-1)s^2}{\chi^2_{\frac{\alpha}{2},\,n-1}},\ \frac{(n-1)s^2}{\chi^2_{1-\frac{\alpha}{2},\,n-1}}\right)\). For an i.i.d. normal sample, \(n&gt;1\); \(\chi^2_{q,\,n-1}\) has upper-tail probability \(q\).</td>
+              </tr>
+              <tr>
+                <th scope="row">Type I &amp; II errors</th>
+                <td>Type I (\(\alpha\)): reject a true \(H_0\); Type II (\(\beta\)): fail to reject a false \(H_0\); power \(=1-\beta\).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn about point estimators and bias.">
+    <title>MLE — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./regression.html">Regression</a>
+          <a href="./markov-chain.html">Markov Chain</a>
+          <a href="./mle.html" aria-current="page">MLE</a>
+          <a href="./distribution.html">Distribution</a>
+          <a href="./cheatsheet.html">Cheatsheet</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Maximum Likelihood Estimation</h1>
+          <p class="page-intro-description">Point estimators, bias, consistency, and likelihood.</p>
+        </div>
+      </section>
+
+      <section class="mle-section page-width" aria-labelledby="mle-definitions-title">
+        <div class="theory-intro">
+          <p class="eyebrow">Theory</p>
+          <h2 id="mle-definitions-title">Definitions</h2>
+          <p>Let \(X_1,\ldots,X_n\) be a random sample from a distribution with probability mass or density function \(f(x;\theta)\).</p>
+        </div>
+        <div class="mle-formula-grid">
+          <article class="formula-card">
+            <span class="formula-name">Point estimator</span>
+            <div class="formula-expression">\[
+              \hat{\theta}_n=g(X_1,\ldots,X_n)
+            \]</div>
+            <p>A point estimator of \(\theta\) is a statistic used to estimate \(\theta\).</p>
+          </article>
+          <article class="formula-card formula-card-highlight">
+            <span class="formula-name">Bias</span>
+            <div class="formula-expression">\[
+              \operatorname{Bias}_{\theta}(\hat{\theta}_n)=E_{\theta}(\hat{\theta}_n)-\theta
+            \]</div>
+            <p>The estimator is <strong>unbiased</strong> if \(E_{\theta}(\hat{\theta}_n)=\theta\) for every \(\theta\) in the parameter space.</p>
+          </article>
+          <article class="formula-card">
+            <span class="formula-name">Consistency</span>
+            <div class="formula-expression">\[
+              \hat{\theta}_n\xrightarrow{P}\theta\quad\text{as }n\to\infty
+            \]</div>
+            <p>A consistent estimator becomes increasingly likely to be close to the true parameter as the sample size grows.</p>
+          </article>
+          <article class="formula-card formula-card-highlight">
+            <span class="formula-name">Likelihood function</span>
+            <div class="formula-expression">\[
+              L(\theta)=f(x_1,\ldots,x_n;\theta)
+              =\prod_{i=1}^{n}f(x_i;\theta)
+            \]</div>
+            <p>For independent observations, the likelihood is the joint PDF (or PMF) evaluated at the observed data. In probability, we view it as a function of the data for fixed \(\theta\); in statistics, likelihood views the data as fixed and varies \(\theta\). <strong>Terminology:</strong> in Bayesian machine learning, evidence usually means the marginal likelihood, obtained by averaging the likelihood over a prior for \(\theta\), not the likelihood itself.</p>
+          </article>
+        </div>
+        <section class="regression-reference" aria-labelledby="mle-steps-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Method</p>
+            <h2 id="mle-steps-title">How to solve MLE</h2>
+          </div>
+          <article class="formula-card regression-theory-card">
+            <ol>
+              <li><strong>Find the likelihood:</strong> write \(L(\theta)\) using the observed data.</li>
+              <li><strong>Find the log-likelihood:</strong> calculate \(\ell(\theta)=\log L(\theta)\), where \(L(\theta)&gt;0\).</li>
+              <li><strong>Differentiate:</strong> find \(\dfrac{d\ell(\theta)}{d\theta}\) and set it equal to zero to find interior candidates.</li>
+              <li><strong>Find the maximum:</strong> compare candidates and any allowed boundaries, and check that the chosen value maximizes the likelihood.</li>
+            </ol>
+            <p>The resulting estimate is \(\hat{\theta}_{\mathrm{MLE}}=\operatorname*{arg\,max}_{\theta}L(\theta)\). The logarithm is increasing, so maximizing the log-likelihood gives the same maximizer when the likelihood is positive.</p>
+          </article>
+        </section>
+        <section class="regression-reference" aria-labelledby="mle-reference-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Quick reference</p>
+            <h2 id="mle-reference-title">MLE formulas</h2>
+          </div>
+          <div class="regression-reference-scroll">
+            <table class="regression-reference-table">
+              <thead>
+                <tr><th scope="col">Quantity</th><th scope="col">Formula</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Mean squared error (MSE)</th>
+                  <td>\(\displaystyle \operatorname{MSE}_{\theta}(\hat{\theta}_n)=E_{\theta}\!\left[(\hat{\theta}_n-\theta)^2\right]\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Reference table for normal and exponential distributions.">
+    <title>Distribution — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./regression.html">Regression</a>
+          <a href="./markov-chain.html">Markov Chain</a>
+          <a href="./mle.html">MLE</a>
+          <a href="./distribution.html" aria-current="page">Distribution</a>
+          <a href="./cheatsheet.html">Cheatsheet</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Distribution</h1>
+          <p class="page-intro-description">A quick reference for common probability distributions.</p>
+        </div>
+      </section>
+
+      <section class="distribution-section page-width" aria-labelledby="distribution-title">
+        <div class="theory-intro">
+          <p class="eyebrow">Quick reference</p>
+          <h2 id="distribution-title">Probability distributions</h2>
+          <p>Graphs show example densities for continuous distributions and probabilities for discrete distributions; vertical scales differ.</p>
+        </div>
+        <div class="regression-reference-scroll">
+          <table class="regression-reference-table distribution-table">
+            <thead>
+              <tr><th scope="col">Distribution</th><th scope="col">Example graph</th><th scope="col">Key formulas</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Normal<br>\(X\sim N(\mu,\sigma^2)\)</th>
+                <td>
+                  <figure class="distribution-figure">
+                    <svg viewBox="0 0 220 140" role="img" aria-labelledby="normal-graph-title normal-graph-desc">
+                      <title id="normal-graph-title">Standard normal density</title>
+                      <desc id="normal-graph-desc">A symmetric bell-shaped density centered at zero.</desc>
+                      <path class="distribution-axis" d="M20 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M20 109.1 L26 108.4 L32 107.3 L38 105.5 L44 102.9 L50 99.2 L56 94.2 L62 87.8 L68 80 L74 71.1 L80 61.5 L86 51.9 L92 43.2 L98 36.2 L104 31.6 L110 30 L116 31.6 L122 36.2 L128 43.2 L134 51.9 L140 61.5 L146 71.1 L152 80 L158 87.8 L164 94.2 L170 99.2 L176 102.9 L182 105.5 L188 107.3 L194 108.4 L200 109.1"></path>
+                      <path class="distribution-axis" d="M110 110 V115"></path>
+                      <text x="110" y="130" text-anchor="middle">0</text>
+                      <text x="207" y="125">x</text>
+                      <text x="4" y="15">f(x)</text>
+                    </svg>
+                    <figcaption>\(\mu=0,\ \sigma=1\)</figcaption>
+                  </figure>
+                </td>
+                <td class="distribution-formulas">
+                  <p><strong>Parameters:</strong> \(\mu\in\mathbb{R},\ \sigma&gt;0\)</p>
+                  <p><strong>Support:</strong> \(x\in\mathbb{R}\)</p>
+                  <p><strong>PDF:</strong> \(\displaystyle f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)</p>
+                  <p><strong>Mean:</strong> \(E[X]=\mu\)</p>
+                  <p><strong>Variance:</strong> \(\operatorname{Var}(X)=\sigma^2\)</p>
+                  <p><strong>CDF:</strong> \(\displaystyle F(x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right)\), where \(\Phi\) is the standard normal CDF.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Exponential<br>\(X\sim\operatorname{Exp}(\lambda)\)</th>
+                <td>
+                  <figure class="distribution-figure">
+                    <svg viewBox="0 0 220 140" role="img" aria-labelledby="exp-graph-title exp-graph-desc">
+                      <title id="exp-graph-title">Exponential density</title>
+                      <desc id="exp-graph-desc">The density starts at one at zero and decreases towards zero as x increases.</desc>
+                      <path class="distribution-axis" d="M28 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M28 30 L34.8 44.5 L41.6 56.4 L48.4 66.1 L55.2 74.1 L62 80.6 L68.8 85.9 L75.6 90.3 L82.4 93.8 L89.2 96.8 L96 99.2 L102.8 101.1 L109.6 102.7 L116.4 104.1 L123.2 105.1 L130 106 L136.8 106.7 L143.6 107.3 L150.4 107.8 L157.2 108.2 L164 108.5 L170.8 108.8 L177.6 109 L184.4 109.2 L191.2 109.3 L198 109.5"></path>
+                      <text x="28" y="130" text-anchor="middle">0</text>
+                      <text x="207" y="125">x</text>
+                      <text x="4" y="15">f(x)</text>
+                    </svg>
+                    <figcaption>\(\lambda=1\)</figcaption>
+                  </figure>
+                </td>
+                <td class="distribution-formulas">
+                  <p><strong>Parameter:</strong> rate \(\lambda&gt;0\)</p>
+                  <p><strong>Support:</strong> \(x\ge 0\)</p>
+                  <p><strong>PDF:</strong> \(\displaystyle f(x)=\lambda e^{-\lambda x}\), for \(x\ge 0\); \(0\) otherwise.</p>
+                  <p><strong>Mean:</strong> \(\displaystyle E[X]=\frac{1}{\lambda}\)</p>
+                  <p><strong>Variance:</strong> \(\displaystyle \operatorname{Var}(X)=\frac{1}{\lambda^2}\)</p>
+                  <p><strong>CDF:</strong> \(\displaystyle F(x)=1-e^{-\lambda x}\), for \(x\ge 0\); \(0\) otherwise.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Bernoulli<br>\(X\sim\operatorname{Bernoulli}(p)\)</th>
+                <td>
+                  <figure class="distribution-figure">
+                    <svg viewBox="0 0 220 140" role="img" aria-labelledby="bernoulli-graph-title bernoulli-graph-desc">
+                      <title id="bernoulli-graph-title">Bernoulli probability mass function</title>
+                      <desc id="bernoulli-graph-desc">For p equal to 0.3, the probability of zero is 0.7 and the probability of one is 0.3.</desc>
+                      <path class="distribution-axis" d="M28 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M80 110 V40 M150 110 V80" style="stroke-width: 12"></path>
+                      <text x="80" y="34" text-anchor="middle">0.7</text>
+                      <text x="150" y="74" text-anchor="middle">0.3</text>
+                      <text x="80" y="130" text-anchor="middle">0</text>
+                      <text x="150" y="130" text-anchor="middle">1</text>
+                      <text x="207" y="125">x</text>
+                      <text x="4" y="15">P(X=x)</text>
+                    </svg>
+                    <figcaption>\(p=0.3\)</figcaption>
+                  </figure>
+                </td>
+                <td class="distribution-formulas">
+                  <p><strong>Parameter:</strong> success probability \(0\le p\le 1\)</p>
+                  <p><strong>Possible values:</strong> \(x\in\{0,1\}\)</p>
+                  <p><strong>PMF:</strong> \(\displaystyle P(X=x)=p^{x}(1-p)^{1-x}\), for \(x\in\{0,1\}\), using \(0^0=1\) at the endpoints.</p>
+                  <p><strong>Mean:</strong> \(E[X]=p\)</p>
+                  <p><strong>Variance:</strong> \(\operatorname{Var}(X)=p(1-p)\)</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Poisson<br>\(X\sim\operatorname{Poisson}(\lambda)\)</th>
+                <td>
+                  <figure class="distribution-figure">
+                    <svg viewBox="0 0 220 140" role="img" aria-labelledby="poisson-graph-title poisson-graph-desc">
+                      <title id="poisson-graph-title">Poisson probability mass function</title>
+                      <desc id="poisson-graph-desc">For lambda equal to 3, probabilities rise to a peak at 2 and 3, then decrease. The graph shows values 0 through 7.</desc>
+                      <path class="distribution-axis" d="M28 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M40 110 V98.5 M62 110 V75.6 M84 110 V58.5 M106 110 V58.5 M128 110 V71.4 M150 110 V86.8 M172 110 V98.4 M194 110 V105" style="stroke-width: 10"></path>
+                      <text x="40" y="130" text-anchor="middle">0</text>
+                      <text x="62" y="130" text-anchor="middle">1</text>
+                      <text x="84" y="130" text-anchor="middle">2</text>
+                      <text x="106" y="130" text-anchor="middle">3</text>
+                      <text x="128" y="130" text-anchor="middle">4</text>
+                      <text x="150" y="130" text-anchor="middle">5</text>
+                      <text x="172" y="130" text-anchor="middle">6</text>
+                      <text x="194" y="130" text-anchor="middle">7</text>
+                      <text x="207" y="125">x</text>
+                      <text x="4" y="15">P(X=x)</text>
+                    </svg>
+                    <figcaption>\(\lambda=3\); values \(0\)–\(7\) shown</figcaption>
+                  </figure>
+                </td>
+                <td class="distribution-formulas">
+                  <p><strong>Parameter:</strong> \(\lambda&gt;0\)</p>
+                  <p><strong>Possible values:</strong> \(x\in\{0,1,2,\ldots\}\)</p>
+                  <p><strong>PMF:</strong> \(\displaystyle P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}\)</p>
+                  <p><strong>Mean:</strong> \(E[X]=\lambda\)</p>
+                  <p><strong>Variance:</strong> \(\operatorname{Var}(X)=\lambda\)</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

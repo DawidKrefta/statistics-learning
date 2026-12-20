@@ -1361,13 +1361,16 @@ input[type="range"]:focus-visible {
 
 .bayes-section,
 .regression-section,
-.markov-section {
+.markov-section,
+.mle-section,
+.distribution-section {
   padding-block: 54px 80px;
 }
 
 .bayes-formula-grid,
 .regression-formula-grid,
-.markov-formula-grid {
+.markov-formula-grid,
+.mle-formula-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -1375,13 +1378,15 @@ input[type="range"]:focus-visible {
 
 .bayes-formula-grid .formula-card,
 .regression-formula-grid .formula-card,
-.markov-formula-grid .formula-card {
+.markov-formula-grid .formula-card,
+.mle-formula-grid .formula-card {
   min-width: 0;
 }
 
 .bayes-formula-grid .formula-expression,
 .regression-formula-grid .formula-expression,
-.markov-formula-grid .formula-expression {
+.markov-formula-grid .formula-expression,
+.mle-formula-grid .formula-expression {
   font-size: clamp(18px, 2.5vw, 22px);
 }
 
@@ -1603,6 +1608,61 @@ input[type="range"]:focus-visible {
 .regression-reference-table tbody tr:last-child th,
 .regression-reference-table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.distribution-table {
+  min-width: 860px;
+}
+
+.distribution-table tbody th {
+  width: 18%;
+  vertical-align: top;
+}
+
+.distribution-table td {
+  vertical-align: top;
+}
+
+.distribution-figure {
+  width: 220px;
+  margin: 0;
+  text-align: center;
+}
+
+.distribution-figure svg {
+  display: block;
+  width: 100%;
+}
+
+.distribution-figure text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.distribution-axis {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.distribution-curve {
+  fill: none;
+  stroke: var(--navy-700);
+  stroke-width: 2.5;
+}
+
+.distribution-figure figcaption,
+.distribution-formulas {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.distribution-formulas p {
+  margin: 0 0 12px;
+}
+
+.distribution-formulas p:last-child {
+  margin-bottom: 0;
 }
 
 .regression-reference-note {
@@ -1889,6 +1949,7 @@ input[type="range"]:focus-visible {
   .bayes-formula-grid,
   .regression-formula-grid,
   .markov-formula-grid,
+  .mle-formula-grid,
   .markov-matrix-grid,
   .markov-graph-grid {
     grid-template-columns: 1fr;
