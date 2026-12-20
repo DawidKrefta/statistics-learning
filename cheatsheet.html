@@ -7,6 +7,41 @@
     <title>Cheatsheet — StatLearn</title>
     <link rel="stylesheet" href="./styles.css">
     <style>
+      .cheatsheet-test {
+        margin-top: 30px;
+      }
+
+      .cheatsheet-test h3 {
+        margin-bottom: 10px;
+        color: var(--navy-900);
+      }
+
+      .cheatsheet-test p {
+        margin-bottom: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .cheatsheet-test-table tbody th {
+        width: 18%;
+      }
+
+      .cheatsheet-power-figure {
+        margin: 8px 0 0;
+        max-width: 600px;
+      }
+
+      .cheatsheet-power-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .cheatsheet-power-figure figcaption {
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
       @page {
         size: A4;
         margin: 12mm;
@@ -49,6 +84,18 @@
         .cheatsheet-section tr {
           break-inside: avoid;
         }
+
+        .cheatsheet-test {
+          margin-top: 6mm;
+        }
+
+        .cheatsheet-test h3 {
+          font-size: 12pt;
+        }
+
+        .cheatsheet-test p {
+          font-size: 10pt;
+        }
       }
     </style>
     <script>
@@ -72,6 +119,7 @@
           <a href="./bayes.html">Bayes Theorem</a>
           <a href="./clt.html">CLT</a>
           <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./hypothesis.html">Hypothesis</a>
           <a href="./regression.html">Regression</a>
           <a href="./markov-chain.html">Markov Chain</a>
           <a href="./mle.html">MLE</a>
@@ -138,6 +186,21 @@
                 </td>
               </tr>
               <tr>
+                <th scope="row">Two-sample test for means, pooled \(t\)</th>
+                <td>
+                  For independent normal samples \(X\) and \(Y\) of sizes \(n,m&gt;1\), with equal unknown population variances, under \(H_0:\mu_1=\mu_2\):
+                  \(\displaystyle T=\frac{\bar X-\bar Y}{s_p\sqrt{\frac{1}{n}+\frac{1}{m}}}\sim t_{n+m-2}\), where
+                  \(\displaystyle s_p=\sqrt{\frac{(n-1)s_x^2+(m-1)s_y^2}{n+m-2}}\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Two-sample test for means, large samples</th>
+                <td>
+                  For independent i.i.d. samples \(X\) and \(Y\) of sizes \(n\) and \(m\), with finite nonzero variances, under \(H_0:\mu_1=\mu_2\):
+                  \(\displaystyle Z=\frac{\bar X-\bar Y}{\sqrt{\frac{s_x^2}{n}+\frac{s_y^2}{m}}}\approx N(0,1)\) for large \(n\) and \(m\).
+                </td>
+              </tr>
+              <tr>
                 <th scope="row">CI for Bernoulli \(p\)</th>
                 <td>\(\displaystyle \hat p\pm z_{\frac{\alpha}{2}}\sqrt{\frac{\hat p(1-\hat p)}{n}}\). Approximate Wald interval for i.i.d. Bernoulli observations, with \(\hat p=\dfrac{\text{successes}}{n}\). Rule of thumb: \(n\hat p\ge 10\) and \(n(1-\hat p)\ge 10\).</td>
               </tr>
@@ -149,9 +212,96 @@
                 <th scope="row">Type I &amp; II errors</th>
                 <td>Type I (\(\alpha\)): reject a true \(H_0\); Type II (\(\beta\)): fail to reject a false \(H_0\); power \(=1-\beta\).</td>
               </tr>
+              <tr>
+                <th scope="row">Power function</th>
+                <td>
+                  Power is the probability of correctly rejecting \(H_0\): \(\pi(\mu)=1-\beta(\mu)\) for \(\mu\) in \(H_a\). For an i.i.d. normal sample with known \(\sigma\), let \(\Phi\) be the standard normal CDF and \(z_q\) have upper-tail probability \(q\).
+                  <br><strong>Left-tailed:</strong> \(H_0:\mu\ge\mu_0\), \(H_a:\mu&lt;\mu_0\):
+                  \(\displaystyle \pi(\mu)=\Phi\!\left(-z_{\alpha}-\frac{\mu-\mu_0}{\frac{\sigma}{\sqrt n}}\right)\).
+                  <br><strong>Right-tailed:</strong> \(H_0:\mu\le\mu_0\), \(H_a:\mu&gt;\mu_0\):
+                  \(\displaystyle \pi(\mu)=1-\Phi\!\left(z_{\alpha}-\frac{\mu-\mu_0}{\frac{\sigma}{\sqrt n}}\right)\).
+                  <br><strong>Two-tailed:</strong> \(H_0:\mu=\mu_0\), \(H_a:\mu\ne\mu_0\):
+                  \(\displaystyle \pi(\mu)=\Phi\!\left(-z_{\frac{\alpha}{2}}-\delta\right)+1-\Phi\!\left(z_{\frac{\alpha}{2}}-\delta\right)\),
+                  where \(\displaystyle \delta=\frac{\mu-\mu_0}{\frac{\sigma}{\sqrt n}}\).
+                  <figure class="cheatsheet-power-figure">
+                    <img src="./images/power-function-curves.png" width="2401" height="768" alt="Power curves for right-, left-, and two-tailed tests, respectively. The right-tailed curve increases, the left-tailed curve decreases, and the two-tailed curve is U-shaped. All three equal 0.05 at mu equals 90.">
+                    <figcaption>Right-, left-, and two-tailed tests; \(\alpha=0.05,\ n=58,\ \sigma=28,\ \mu_0=90\).</figcaption>
+                  </figure>
+                  <strong>For these curves:</strong> \(\displaystyle \delta=\frac{\mu-90}{\frac{28}{\sqrt{58}}}\).
+                  <br>Right: \(\displaystyle \pi(\mu)\approx 1-\Phi(1.645-\delta)\).
+                  <br>Left: \(\displaystyle \pi(\mu)\approx\Phi(-1.645-\delta)\).
+                  <br>Two-tailed: \(\displaystyle \pi(\mu)\approx\Phi(-1.960-\delta)+1-\Phi(1.960-\delta)\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Power function for \(\sigma\)</th>
+                <td>
+                  For an i.i.d. normal sample, \(n&gt;1\), test \(H_0:\sigma\le\sigma_0\) against \(H_a:\sigma&gt;\sigma_0\):
+                  \(\displaystyle T=\frac{(n-1)S^2}{\sigma_0^2}\). Reject \(H_0\) when \(T&gt;\chi^2_{\alpha,\,n-1}\).
+                  <br>\(\displaystyle \pi(\sigma)=P_{\sigma}(T&gt;\chi^2_{\alpha,\,n-1})=1-F_{\chi^2_{n-1}}\!\left(\chi^2_{\alpha,\,n-1}\frac{\sigma_0^2}{\sigma^2}\right)\).
+                  Here \(F_{\chi^2_{n-1}}\) is the chi-square CDF with \(n-1\) degrees of freedom, and \(\chi^2_{\alpha,\,n-1}\) has upper-tail probability \(\alpha\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Hypothesis test for proportion \(p\)</th>
+                <td>
+                  For an i.i.d. Bernoulli sample, \(\hat p=\dfrac{X}{n}\), where \(X\) is the number of successes. Under \(p=p_0\),
+                  \(\displaystyle Z=\frac{\hat p-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}\approx N(0,1)\).
+                  Use the approximation when \(np_0\ge 10\) and \(n(1-p_0)\ge 10\).
+                  <br>Reject \(H_0\) for \(Z&lt;-z_\alpha\) (left-tailed), \(Z&gt;z_\alpha\) (right-tailed), or \(\displaystyle |Z|&gt;z_{\frac{\alpha}{2}}\) (two-tailed), where \(z_q\) has upper-tail probability \(q\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Two-sample test for proportions</th>
+                <td>
+                  For two independent i.i.d. Bernoulli samples, test \(H_0:p_1=p_2\) against \(p_1\ne p_2\), \(p_1&lt;p_2\), or \(p_1&gt;p_2\). Under \(H_0\):
+                  \(\displaystyle Z=\frac{\hat p_1-\hat p_2}{\sqrt{\bar p(1-\bar p)\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}\approx N(0,1)\),
+                  where \(\displaystyle \hat p_i=\frac{X_i}{n_i}\) and \(\displaystyle \bar p=\frac{X_1+X_2}{n_1+n_2}\); \(X_i\) is the number of successes in sample \(i\).
+                  <br>Use the approximation when \(n_i\bar p\ge 10\) and \(n_i(1-\bar p)\ge 10\) for both samples. Apply the usual one- or two-tailed z-test rejection rule.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Power function for proportion \(p\)</th>
+                <td>
+                  For an i.i.d. Bernoulli sample and a normal-approximation z-test, \(z_q\) has upper-tail probability \(q\), and \(\Phi\) is the standard normal CDF.
+                  <br><strong>Left-tailed:</strong> \(H_0:p\ge p_0\), \(H_a:p&lt;p_0\):
+                  \(\displaystyle \pi(p)\approx\Phi\!\left(\frac{p_0-z_{\alpha}\sqrt{\frac{p_0(1-p_0)}{n}}-p}{\sqrt{\frac{p(1-p)}{n}}}\right)\).
+                  <br><strong>Right-tailed:</strong> \(H_0:p\le p_0\), \(H_a:p&gt;p_0\):
+                  \(\displaystyle \pi(p)\approx 1-\Phi\!\left(\frac{p_0+z_{\alpha}\sqrt{\frac{p_0(1-p_0)}{n}}-p}{\sqrt{\frac{p(1-p)}{n}}}\right)\).
+                  <br><strong>Two-tailed:</strong> \(H_0:p=p_0\), \(H_a:p\ne p_0\):
+                  \(\displaystyle \pi(p)\approx\Phi\!\left(\frac{p_0-z_{\frac{\alpha}{2}}\sqrt{\frac{p_0(1-p_0)}{n}}-p}{\sqrt{\frac{p(1-p)}{n}}}\right)\)
+                  \(\displaystyle +1-\Phi\!\left(\frac{p_0+z_{\frac{\alpha}{2}}\sqrt{\frac{p_0(1-p_0)}{n}}-p}{\sqrt{\frac{p(1-p)}{n}}}\right)\).
+                  <br>These approximations omit continuity correction; use them when \(np\), \(n(1-p)\), \(np_0\), and \(n(1-p_0)\) are sufficiently large.
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
+        <section class="cheatsheet-test" aria-labelledby="cheatsheet-test-title">
+          <h3 id="cheatsheet-test-title">Large-sample test for a mean</h3>
+          <p>For i.i.d. observations with finite, nonzero variance, under \(\mu=\mu_0\): \(\displaystyle Z=\frac{\bar x-\mu_0}{\frac{s}{\sqrt n}}\approx N(0,1)\) for large \(n\). Here \(z_q\) has upper-tail probability \(q\).</p>
+          <div class="regression-reference-scroll">
+            <table class="regression-reference-table cheatsheet-test-table">
+              <thead>
+                <tr><th scope="col">Test</th><th scope="col">Left-tail</th><th scope="col">Two-tail</th><th scope="col">Right-tail</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">\(H_0\)</th>
+                  <td>\(\mu\ge\mu_0\)</td><td>\(\mu=\mu_0\)</td><td>\(\mu\le\mu_0\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">\(H_a\)</th>
+                  <td>\(\mu&lt;\mu_0\)</td><td>\(\mu\ne\mu_0\)</td><td>\(\mu&gt;\mu_0\)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reject \(H_0\)</th>
+                  <td>\(Z&lt;-z_\alpha\)</td><td>\(\displaystyle |Z|&gt;z_{\frac{\alpha}{2}}\)</td><td>\(Z&gt;z_\alpha\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </section>
     </main>
   </body>

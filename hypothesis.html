@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Practice hypothesis tests and calculate Type I and Type II errors.">
+    <title>Hypothesis — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./hypothesis.html" aria-current="page">Hypothesis</a>
+          <a href="./regression.html">Regression</a>
+          <a href="./markov-chain.html">Markov Chain</a>
+          <a href="./mle.html">MLE</a>
+          <a href="./distribution.html">Distribution</a>
+          <a href="./cheatsheet.html">Cheatsheet</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Hypothesis</h1>
+          <p class="page-intro-description">Practice hypothesis testing and error probabilities.</p>
+        </div>
+      </section>
+
+      <section class="regression-section page-width">
+        <section class="regression-theory" aria-labelledby="hypothesis-theory-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="hypothesis-theory-title">Power and Type II error</h2>
+          </div>
+          <div class="regression-output">
+            <img src="./images/hypothesis-power-type-ii.png" width="794" height="589" alt="Power and Type II: beta is the probability of failing to reject a false null hypothesis; power is one minus beta, the probability of rejecting it when the alternative is true. A power curve plots power against the parameter. For a z-test, (X-bar minus mu-zero) divided by (sigma divided by square root of n) is normal with mean (mu minus mu-zero) divided by (sigma divided by square root of n), and variance one.">
+          </div>
+        </section>
+        <section class="regression-example" aria-labelledby="hypothesis-example-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="hypothesis-example-title">1. Type I and Type II errors</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Consider the test \(H_0:\mu\ge 75\) versus \(H_a:\mu&lt;75\), with rejection region \(\bar X&lt;70.8\).</strong>
+              <span>Assume an i.i.d. normal sample with \(n=25\) and known population standard deviation \(\sigma=9\).</span>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) Find \(\alpha\), the probability of a Type I error.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>A Type I error is rejecting a true \(H_0\). The rejection probability is largest within \(H_0\) at the boundary \(\mu=75\), so:</p>
+                <div class="step-formula">\[
+                  \alpha=P(\bar X&lt;70.8\mid\mu=75)
+                  =\Phi\!\left(\frac{70.8-75}{\frac{9}{\sqrt{25}}}\right)
+                  =\Phi\!\left(-\frac{7}{3}\right)\approx 0.0098
+                \]</div>
+                <p>Here \(\Phi\) is the standard normal CDF. Rounding the z-score to \(-2.33\) first gives approximately \(0.0099\).</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) Find \(\beta(72)\), the probability of a Type II error when \(\mu=72\).</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>A Type II error is failing to reject a false \(H_0\). When \(\mu=72\), this means \(\bar X\ge 70.8\):</p>
+                <div class="step-formula">\[
+                  \beta(72)=P(\bar X\ge 70.8\mid\mu=72)
+                  =1-\Phi\!\left(\frac{70.8-72}{\frac{9}{\sqrt{25}}}\right)
+                  =1-\Phi\!\left(-\frac{2}{3}\right)\approx 0.7475
+                \]</div>
+                <p>Rounding the z-score to \(-0.67\) first gives approximately \(0.7486\).</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="regression-example" aria-labelledby="toothpaste-example-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="toothpaste-example-title">2. Toothpaste and cavities</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Example 8:</strong>
+              <span>An advertisement for a new toothpaste claims that it reduces cavities of children in their cavity-prone years. Cavities per year for this age group are known to be normal with mean 3 and standard deviation 1. A study of 2,500 children who used this toothpaste found an average of 2.95 cavities per child. Assume that the standard deviation of the number of cavities of a child using this new toothpaste remains equal to 1.</span>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">(a) Are these data strong enough, at the 5 percent level of significance, to establish the claim of the toothpaste advertisement?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Let \(\mu\) be the mean number of cavities per year for children using the toothpaste. Test \(H_0:\mu\ge 3\) against \(H_a:\mu&lt;3\), assuming independent observations:</p>
+                <div class="step-formula">\[
+                  z=\frac{\bar X-\mu_0}{\frac{\sigma}{\sqrt n}}
+                  =\frac{2.95-3}{\frac{1}{\sqrt{2500}}}=-2.5,
+                  \qquad p=\Phi(-2.5)\approx 0.0062
+                \]</div>
+                <p>Since \(p&lt;0.05\), reject \(H_0\): the data provide statistically significant evidence that the mean is below 3. However, without a comparable control group, the study alone does not establish that the toothpaste caused the reduction.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">(b) Do the data convince you to switch to this new toothpaste?</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Not necessarily. The observed difference is only 0.05 fewer cavities per child per year, or about one fewer cavity per 20 child-years. Statistical significance does not imply a practically important benefit, and the study does not establish causation. Cost, safety, and evidence from a controlled comparison would also matter.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="regression-example" aria-labelledby="difference-example-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="difference-example-title">3. Testing a difference in means</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Example 3:</strong>
+              <span>You test a new video recommendation algorithm to see if it changes the average daily watch time per user compared to the old algorithm. You set \(\alpha=0.05\).</span>
+              <span>Control (Old Algorithm): \(n_1=150\) users, Mean \(\bar x_1=45\) mins, Standard Deviation \(s_1=12\) mins</span>
+              <span>Variant (New Algorithm): \(n_2=150\) users, Mean \(\bar x_2=48\) mins, Standard Deviation \(s_2=10\) mins</span>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">a) Set up the hypotheses</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Let \(\mu_1\) and \(\mu_2\) be the mean daily watch times for the old and new algorithms. Because the question asks whether the mean changes, use a two-tailed test:</p>
+                <div class="step-formula">\[
+                  H_0:\mu_2-\mu_1=0
+                  \qquad\text{vs.}\qquad
+                  H_a:\mu_2-\mu_1\ne 0
+                \]</div>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">b) Calculate the test statistic</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Assuming independent, representative observations within and between groups, use a large-sample z-test for \(\mu_2-\mu_1\):</p>
+                <div class="step-formula">\[
+                  z=\frac{\bar x_2-\bar x_1}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}
+                  =\frac{48-45}{\sqrt{\frac{12^2}{150}+\frac{10^2}{150}}}
+                  \approx 2.352
+                \]</div>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">c) State the decision</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>At \(\alpha=0.05\), the two-tailed critical values are \(\pm 1.96\). Since \(|z|\approx 2.352&gt;1.96\), reject \(H_0\). There is statistically significant evidence that the mean watch times differ.</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">d) Find the p-value</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Using the unrounded test statistic and the standard normal CDF \(\Phi\):</p>
+                <div class="step-formula">\[
+                  p\text{-value}=2\left[1-\Phi(|z|)\right]\approx 0.0187
+                \]</div>
+                <p>Since \(p&lt;0.05\), reject \(H_0\).</p>
+              </div>
+            </details>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">e) Compute the CI for the same example</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>The approximate 95% confidence interval for \(\mu_2-\mu_1\) is:</p>
+                <div class="step-formula">\[
+                  (\bar x_2-\bar x_1)\pm 1.96\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}
+                  =3\pm 1.96\sqrt{\frac{12^2}{150}+\frac{10^2}{150}}
+                  \approx [0.50,\ 5.50]\text{ minutes}
+                \]</div>
+                <p>We are 95% confident that the difference in mean daily watch time, new minus old, is between 0.50 and 5.50 minutes per user.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
