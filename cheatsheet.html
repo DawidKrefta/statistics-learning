@@ -42,6 +42,51 @@
         line-height: 1.4;
       }
 
+      .cheatsheet-distributions {
+        margin-top: 30px;
+      }
+
+      .cheatsheet-distributions h3 {
+        margin-bottom: 8px;
+        color: var(--navy-900);
+      }
+
+      .cheatsheet-distributions-note {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .cheatsheet-distributions-table {
+        min-width: 650px;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .cheatsheet-distributions-table th,
+      .cheatsheet-distributions-table td {
+        padding: 8px 10px;
+        vertical-align: top;
+      }
+
+      .cheatsheet-distributions-table tbody th {
+        width: 130px;
+      }
+
+      .cheatsheet-distributions-table svg {
+        display: block;
+        width: 100px;
+        height: 55px;
+        max-width: 100%;
+      }
+
+      .cheatsheet-distributions-table small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 400;
+      }
+
       @page {
         size: A4;
         margin: 12mm;
@@ -96,6 +141,34 @@
         .cheatsheet-test p {
           font-size: 10pt;
         }
+
+        .cheatsheet-distributions {
+          margin-top: 6mm;
+        }
+
+        .cheatsheet-distributions h3 {
+          font-size: 12pt;
+        }
+
+        .cheatsheet-distributions-note {
+          font-size: 8pt;
+          line-height: 1.35;
+        }
+
+        .cheatsheet-section .cheatsheet-distributions-table {
+          font-size: 8pt;
+          line-height: 1.4;
+        }
+
+        .cheatsheet-section .cheatsheet-distributions-table th,
+        .cheatsheet-section .cheatsheet-distributions-table td {
+          padding: 1.5mm 2mm;
+        }
+
+        .cheatsheet-distributions-table svg {
+          width: 80px;
+          height: 44px;
+        }
       }
     </style>
     <script>
@@ -123,6 +196,7 @@
           <a href="./regression.html">Regression</a>
           <a href="./markov-chain.html">Markov Chain</a>
           <a href="./mle.html">MLE</a>
+          <a href="./mgf.html">MGF</a>
           <a href="./distribution.html">Distribution</a>
           <a href="./cheatsheet.html" aria-current="page">Cheatsheet</a>
           <a href="./practice.html">Practice</a>
@@ -155,7 +229,43 @@
               </tr>
               <tr>
                 <th scope="row">Variance</th>
-                <td>\(\displaystyle \operatorname{Var}(X)=E[(X-\mu)^2]=E[X^2]-(E[X])^2\), where \(\mu=E[X]\) and \(E[X^2]&lt;\infty\).</td>
+                <td>\(\displaystyle \operatorname{Var}(X)=E[(X-\mu)^2]=E[X^2]-(E[X])^2\): the second moment minus the square of the first moment, where \(\mu=E[X]\) and \(E[X^2]&lt;\infty\).</td>
+              </tr>
+              <tr>
+                <th scope="row">Second raw moment</th>
+                <td>
+                  \(\displaystyle E[X^2]=\int_{-\infty}^{\infty}x^2f_X(x)\,dx\) (continuous);
+                  \(\displaystyle E[X^2]=\sum_x x^2p_X(x)\) (discrete).
+                  Also, \(\displaystyle E[X^2]=\operatorname{Var}(X)+(E[X])^2\), when \(E[X^2]&lt;\infty\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Central moments</th>
+                <td>
+                  Let \(\mu=E[X]\) and \(\displaystyle c_k=E[(X-\mu)^k]\).
+                  <br><strong>First:</strong> \(\displaystyle c_1=E[X-\mu]=0\).
+                  <br><strong>Second:</strong> \(\displaystyle c_2=E[(X-\mu)^2]=\operatorname{Var}(X)\).
+                  <br><strong>Third:</strong> \(\displaystyle c_3=E[(X-\mu)^3]=E[X^3]-3\mu E[X^2]+2\mu^3\).
+                  These formulas hold when the corresponding moments exist; \(E[|X|^3]&lt;\infty\) ensures all three exist.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Skewness and kurtosis</th>
+                <td>
+                  For \(\mu=E[X]\), \(\sigma^2=\operatorname{Var}(X)&gt;0\), and \(E[X^4]&lt;\infty\):
+                  <br><strong>Skewness:</strong> \(\displaystyle \gamma_1=\frac{E[(X-\mu)^3]}{\sigma^3}\). Positive indicates right skew; negative indicates left skew. Zero does not necessarily mean symmetry.
+                  <br><strong>Kurtosis:</strong> \(\displaystyle \beta_2=\frac{E[(X-\mu)^4]}{\sigma^4}\); excess kurtosis is \(\gamma_2=\beta_2-3\). A normal distribution has \(\beta_2=3\) and \(\gamma_2=0\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Moment generating function (MGF)</th>
+                <td>
+                  \(\displaystyle M_X(t)=E[e^{tX}]=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx\) (continuous);
+                  \(\displaystyle M_X(t)=\sum_x e^{tx}p_X(x)\) (discrete).
+                  <br>If \(M_X(t)\) is finite on an open interval containing \(0\):
+                  \(\displaystyle E[X^k]=M_X^{(k)}(0)\), and
+                  \(\displaystyle \operatorname{Var}(X)=M_X''(0)-\bigl(M_X'(0)\bigr)^2\).
+                </td>
               </tr>
               <tr>
                 <th scope="row">Estimator bias</th>
@@ -297,6 +407,199 @@
                 <tr>
                   <th scope="row">Reject \(H_0\)</th>
                   <td>\(Z&lt;-z_\alpha\)</td><td>\(\displaystyle |Z|&gt;z_{\frac{\alpha}{2}}\)</td><td>\(Z&gt;z_\alpha\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="cheatsheet-distributions" aria-labelledby="cheatsheet-distributions-title">
+          <h3 id="cheatsheet-distributions-title">Common distributions</h3>
+          <p class="cheatsheet-distributions-note">
+            Graphs are illustrative PDFs or PMFs. Densities and masses are zero outside the stated support; CDFs are zero below it and one at or above a finite upper bound.
+            \(\Phi\) is the standard normal CDF; \(\gamma(a,z)=\int_0^z u^{a-1}e^{-u}\,du\) is the lower incomplete gamma function.
+          </p>
+          <div class="regression-reference-scroll">
+            <table class="regression-reference-table cheatsheet-distributions-table">
+              <thead>
+                <tr><th scope="col">Distribution and graph</th><th scope="col">Support, PDF or PMF, CDF, MGF, mean and variance</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Normal
+                    <svg viewBox="0 0 220 140" role="img" aria-label="Standard normal density, bell-shaped and centered at zero">
+                      <path class="distribution-axis" d="M20 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M20 109.1 L26 108.4 L32 107.3 L38 105.5 L44 102.9 L50 99.2 L56 94.2 L62 87.8 L68 80 L74 71.1 L80 61.5 L86 51.9 L92 43.2 L98 36.2 L104 31.6 L110 30 L116 31.6 L122 36.2 L128 43.2 L134 51.9 L140 61.5 L146 71.1 L152 80 L158 87.8 L164 94.2 L170 99.2 L176 102.9 L182 105.5 L188 107.3 L194 108.4 L200 109.1"></path>
+                    </svg>
+                    <small>\(\mu=0,\ \sigma=1\)</small>
+                  </th>
+                  <td>
+                    \(X\sim N(\mu,\sigma^2)\), \(\sigma&gt;0,\ x\in\mathbb R\).
+                    <br><strong>PDF:</strong> \(\displaystyle f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right)\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=e^{\mu t+\frac{\sigma^2t^2}{2}}\), \(t\in\mathbb R\);
+                    <strong>mean:</strong> \(\mu\); <strong>variance:</strong> \(\sigma^2\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Uniform
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Uniform density, constant between its endpoints">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M10 47 H24 V16 H79 V47 H94"></path>
+                    </svg>
+                    <small>\(a=0,\ b=1\)</small>
+                  </th>
+                  <td>
+                    \(X\sim U(a,b)\), \(a&lt;b,\ a\le x\le b\).
+                    <br><strong>PDF:</strong> \(\displaystyle f(x)=\frac{1}{b-a}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=\frac{x-a}{b-a}\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=\frac{e^{bt}-e^{at}}{t(b-a)}\) for \(t\ne0\); \(M(0)=1\).
+                    <br><strong>Mean:</strong> \(\displaystyle \frac{a+b}{2}\);
+                    <strong>variance:</strong> \(\displaystyle \frac{(b-a)^2}{12}\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Exponential
+                    <svg viewBox="0 0 220 140" role="img" aria-label="Exponential density decreasing from zero">
+                      <path class="distribution-axis" d="M28 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M28 30 L34.8 44.5 L41.6 56.4 L48.4 66.1 L55.2 74.1 L62 80.6 L68.8 85.9 L75.6 90.3 L82.4 93.8 L89.2 96.8 L96 99.2 L102.8 101.1 L109.6 102.7 L116.4 104.1 L123.2 105.1 L130 106 L136.8 106.7 L143.6 107.3 L150.4 107.8 L157.2 108.2 L164 108.5 L170.8 108.8 L177.6 109 L184.4 109.2 L191.2 109.3 L198 109.5"></path>
+                    </svg>
+                    <small>\(\lambda=1\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{Exp}(\lambda)\), rate \(\lambda&gt;0,\ x\ge0\).
+                    <br><strong>PDF:</strong> \(\displaystyle f(x)=\lambda e^{-\lambda x}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=1-e^{-\lambda x}\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=\frac{\lambda}{\lambda-t}\), \(t&lt;\lambda\);
+                    <strong>mean:</strong> \(\displaystyle \frac{1}{\lambda}\);
+                    <strong>variance:</strong> \(\displaystyle \frac{1}{\lambda^2}\).
+                    Memoryless.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Gamma
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Gamma density with shape 2 and rate 1, rising to one peak and then decreasing">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M6 47 C13 19 18 12 23 12 C32 12 36 22 47 30 C60 39 73 43 96 46"></path>
+                    </svg>
+                    <small>\(k=2,\ \lambda=1\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{Gamma}(k,\lambda)\), shape \(k&gt;0\), rate \(\lambda&gt;0,\ x&gt;0\).
+                    <br><strong>PDF:</strong> \(\displaystyle f(x)=\frac{\lambda^k x^{k-1}e^{-\lambda x}}{\Gamma(k)}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=\frac{\gamma(k,\lambda x)}{\Gamma(k)}\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=\left(\frac{\lambda}{\lambda-t}\right)^k\), \(t&lt;\lambda\);
+                    <strong>mean:</strong> \(\displaystyle \frac{k}{\lambda}\);
+                    <strong>variance:</strong> \(\displaystyle \frac{k}{\lambda^2}\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Chi-square
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Chi-square density with 4 degrees of freedom, rising to one peak and then decreasing">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M6 47 C13 19 18 12 23 12 C32 12 36 22 47 30 C60 39 73 43 96 46"></path>
+                    </svg>
+                    <small>\(\nu=4\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\chi^2_\nu\), \(\nu&gt;0,\ x&gt;0\).
+                    <br><strong>PDF:</strong> \(\displaystyle f(x)=\frac{x^{\frac{\nu}{2}-1}e^{-\frac{x}{2}}}{2^{\frac{\nu}{2}}\Gamma\!\left(\frac{\nu}{2}\right)}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=\frac{\gamma\!\left(\frac{\nu}{2},\frac{x}{2}\right)}{\Gamma\!\left(\frac{\nu}{2}\right)}\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=(1-2t)^{-\frac{\nu}{2}}\), \(\displaystyle t&lt;\frac{1}{2}\);
+                    <strong>mean:</strong> \(\nu\); <strong>variance:</strong> \(2\nu\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Bernoulli
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Bernoulli mass function with probability 0.7 at zero and 0.3 at one">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M30 47 V12 M72 47 V32" style="stroke-width:6"></path>
+                    </svg>
+                    <small>\(p=0.3\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{Bernoulli}(p)\), \(0&lt;p&lt;1,\ x\in\{0,1\}\).
+                    <br><strong>PMF:</strong> \(\displaystyle P(X=x)=p^x(1-p)^{1-x}\);
+                    <strong>CDF:</strong> \(F(x)=1-p\) for \(0\le x&lt;1\).
+                    <br><strong>MGF:</strong> \(M(t)=1-p+pe^t\), \(t\in\mathbb R\);
+                    <strong>mean:</strong> \(p\); <strong>variance:</strong> \(p(1-p)\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Binomial
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Binomial mass function for six trials with success probability 0.5">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M13 47 V45 M26 47 V38 M39 47 V25 M52 47 V17 M65 47 V25 M78 47 V38 M91 47 V45" style="stroke-width:5"></path>
+                    </svg>
+                    <small>\(n=6,\ p=0.5\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{Bin}(n,p)\), \(n\ge1,\ 0&lt;p&lt;1,\ x\in\{0,\ldots,n\}\).
+                    <br><strong>PMF:</strong> \(\displaystyle P(X=x)=\binom nx p^x(1-p)^{n-x}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=\sum_{j=0}^{\lfloor x\rfloor}\binom nj p^j(1-p)^{n-j}\) for \(0\le x&lt;n\).
+                    <br><strong>MGF:</strong> \(M(t)=(1-p+pe^t)^n\), \(t\in\mathbb R\);
+                    <strong>mean:</strong> \(np\); <strong>variance:</strong> \(np(1-p)\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Geometric
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Geometric mass function for the trial of the first success, with decreasing probabilities">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M17 47 V12 M30 47 V26 M43 47 V34 M56 47 V39 M69 47 V42 M82 47 V44" style="stroke-width:5"></path>
+                    </svg>
+                    <small>\(p=0.4\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{Geom}(p)\), \(0&lt;p&lt;1,\ x\in\{1,2,\ldots\}\); \(X\) is the trial of the first success.
+                    <br><strong>PMF:</strong> \(\displaystyle P(X=x)=(1-p)^{x-1}p\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=1-(1-p)^{\lfloor x\rfloor}\) for \(x\ge1\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=\frac{pe^t}{1-(1-p)e^t}\), \(t&lt;-\ln(1-p)\);
+                    <strong>mean:</strong> \(\displaystyle \frac{1}{p}\);
+                    <strong>variance:</strong> \(\displaystyle \frac{1-p}{p^2}\). Memoryless.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Negative binomial
+                    <svg viewBox="0 0 100 55" role="img" aria-label="Negative binomial mass function for the second success with success probability 0.5, showing trials 2 through 8">
+                      <path class="distribution-axis" d="M6 4 V47 H97"></path>
+                      <path class="distribution-curve" d="M13 47 V17 M26 47 V17 M39 47 V24.5 M52 47 V32 M65 47 V37.6 M78 47 V41.4 M91 47 V43.7" style="stroke-width:5"></path>
+                    </svg>
+                    <small>\(r=2,\ p=0.5\); \(2\)–\(8\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{NegBin}(r,p)\), \(r\in\{1,2,\ldots\},\ 0&lt;p&lt;1,\ x\in\{r,r+1,\ldots\}\); \(X\) is the trial of the \(r\)-th success.
+                    <br><strong>PMF:</strong> \(\displaystyle P(X=x)=\binom{x-1}{r-1}p^r(1-p)^{x-r}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=\sum_{j=r}^{\lfloor x\rfloor}\binom{j-1}{r-1}p^r(1-p)^{j-r}\) for \(x\ge r\).
+                    <br><strong>MGF:</strong> \(\displaystyle M(t)=\left(\frac{pe^t}{1-(1-p)e^t}\right)^r\), \(t&lt;-\ln(1-p)\);
+                    <strong>mean:</strong> \(\displaystyle \frac{r}{p}\);
+                    <strong>variance:</strong> \(\displaystyle \frac{r(1-p)}{p^2}\).
+                    The number of failures before the \(r\)-th success is \(X-r\).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Poisson
+                    <svg viewBox="0 0 220 140" role="img" aria-label="Poisson mass function with rate 3, peaking at 2 and 3">
+                      <path class="distribution-axis" d="M28 15 V110 H205"></path>
+                      <path class="distribution-curve" d="M40 110 V98.5 M62 110 V75.6 M84 110 V58.5 M106 110 V58.5 M128 110 V71.4 M150 110 V86.8 M172 110 V98.4 M194 110 V105" style="stroke-width:10"></path>
+                    </svg>
+                    <small>\(\lambda=3\); \(0\)–\(7\)</small>
+                  </th>
+                  <td>
+                    \(X\sim\operatorname{Poisson}(\lambda)\), \(\lambda&gt;0,\ x\in\{0,1,\ldots\}\).
+                    <br><strong>PMF:</strong> \(\displaystyle P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}\);
+                    <strong>CDF:</strong> \(\displaystyle F(x)=e^{-\lambda}\sum_{j=0}^{\lfloor x\rfloor}\frac{\lambda^j}{j!}\) for \(x\ge0\).
+                    <br><strong>MGF:</strong> \(M(t)=e^{\lambda(e^t-1)}\), \(t\in\mathbb R\);
+                    <strong>mean:</strong> \(\lambda\); <strong>variance:</strong> \(\lambda\).
+                  </td>
                 </tr>
               </tbody>
             </table>

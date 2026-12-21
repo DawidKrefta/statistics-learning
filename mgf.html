@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn about moment generating functions and use them to find moments.">
+    <title>MGF — StatLearn</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"]] },
+        options: { enableMenu: false }
+      };
+    </script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StatLearn</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./probability.html">Probability</a>
+          <a href="./bayes.html">Bayes Theorem</a>
+          <a href="./clt.html">CLT</a>
+          <a href="./confidence-interval.html">Confidence Interval</a>
+          <a href="./hypothesis.html">Hypothesis</a>
+          <a href="./regression.html">Regression</a>
+          <a href="./markov-chain.html">Markov Chain</a>
+          <a href="./mle.html">MLE</a>
+          <a href="./mgf.html" aria-current="page">MGF</a>
+          <a href="./distribution.html">Distribution</a>
+          <a href="./cheatsheet.html">Cheatsheet</a>
+          <a href="./practice.html">Practice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="page-width">
+          <h1>Moment Generating Function</h1>
+          <p class="page-intro-description">Find moments using the moment generating function.</p>
+        </div>
+      </section>
+
+      <section class="regression-section page-width">
+        <section class="regression-theory" aria-labelledby="mgf-theory-title">
+          <div class="theory-intro">
+            <p class="eyebrow">Theory</p>
+            <h2 id="mgf-theory-title">Moment generating function</h2>
+          </div>
+          <article class="formula-card regression-theory-card">
+            <p>For a continuous random variable \(X\) with density \(f_X(x)\):</p>
+            <div class="formula-expression">\[
+              M_X(t)=E[e^{tX}]=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx
+            \]</div>
+            <p>For a discrete random variable with probability mass function \(p_X(x)\):</p>
+            <div class="formula-expression">\[
+              M_X(t)=E[e^{tX}]=\sum_x e^{tx}p_X(x)
+            \]</div>
+            <p>The formulas apply for values of \(t\) where the expectation is finite. If it is finite on an open interval containing \(0\), the \(k\)-th moment is \(E[X^k]=M_X^{(k)}(0)\).</p>
+          </article>
+        </section>
+
+        <section class="regression-example" aria-labelledby="mgf-example-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="mgf-example-title">1. Moments of a discrete random variable</h2>
+          <div class="regression-exercise">
+            <div class="regression-prompt regression-context">
+              <strong>Use the MGF to find \(E[X]\), \(E[X^2]\), and \(E[X^3]\) for a discrete random variable \(X\) with PMF:</strong>
+              <div class="step-formula">\[
+                p_X(x)=
+                \begin{cases}
+                  0.7 &amp; x=1,\\
+                  0.2 &amp; x=2,\\
+                  0.1 &amp; x=3,\\
+                  0 &amp; \text{otherwise}.
+                \end{cases}
+              \]</div>
+            </div>
+            <details class="sample-solution regression-part">
+              <summary>
+                <span class="regression-prompt">Find the MGF and the first three moments.</span>
+                <span class="summary-action">Solution</span>
+              </summary>
+              <div class="example-content regression-solution">
+                <p>Sum \(e^{tx}p_X(x)\) over the possible values of \(X\):</p>
+                <div class="step-formula">\[
+                  M_X(t)=0.7e^t+0.2e^{2t}+0.1e^{3t},\qquad t\in\mathbb R
+                \]</div>
+                <p>Differentiate three times:</p>
+                <div class="step-formula">\[
+                  M_X'(t)=0.7e^t+0.4e^{2t}+0.3e^{3t}
+                \]</div>
+                <div class="step-formula">\[
+                  M_X''(t)=0.7e^t+0.8e^{2t}+0.9e^{3t}
+                \]</div>
+                <div class="step-formula">\[
+                  M_X'''(t)=0.7e^t+1.6e^{2t}+2.7e^{3t}
+                \]</div>
+                <p>Evaluate each derivative at \(t=0\):</p>
+                <div class="step-formula">\[
+                  E[X]=1.4,\qquad E[X^2]=2.4,\qquad E[X^3]=5
+                \]</div>
+              </div>
+            </details>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
