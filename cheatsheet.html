@@ -225,7 +225,25 @@
             <tbody>
               <tr>
                 <th scope="row">Expected value (continuous)</th>
-                <td>\(\displaystyle E[X]=\int_{-\infty}^{\infty}x f_X(x)\,dx\), if \(\displaystyle\int_{-\infty}^{\infty}|x|f_X(x)\,dx&lt;\infty\).</td>
+                <td>
+                  \(\displaystyle E[X]=\int_{-\infty}^{\infty}x f_X(x)\,dx\), if \(\displaystyle\int_{-\infty}^{\infty}|x|f_X(x)\,dx&lt;\infty\).
+                  <br>\(\displaystyle E[XY]=\iint_{\mathbb R^2}xy\,f_{X,Y}(x,y)\,dx\,dy\), for joint density \(f_{X,Y}\), if \(E[|XY|]&lt;\infty\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Conditional PDF and expectation</th>
+                <td>
+                  For jointly continuous \(X,Y\), \(\displaystyle f_{Y\mid X}(y\mid x)=\frac{f_{X,Y}(x,y)}{f_X(x)}\), where
+                  \(\displaystyle f_X(x)=\int_{-\infty}^{\infty}f_{X,Y}(x,y)\,dy&gt;0\).
+                  <br>If \(E[|Y|]&lt;\infty\), \(\displaystyle g(x)=E[Y\mid X=x]=\int_{-\infty}^{\infty}y f_{Y\mid X}(y\mid x)\,dy\) for almost every \(x\) with \(f_X(x)&gt;0\), and \(E[Y\mid X]=g(X)\) almost surely.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Covariance</th>
+                <td>
+                  \(\displaystyle \operatorname{Cov}(X,Y)=E[(X-E[X])(Y-E[Y])]=E[XY]-E[X]E[Y]\).
+                  This holds when \(E[X^2]\) and \(E[Y^2]\) are finite.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Variance</th>
@@ -237,6 +255,13 @@
                   \(\displaystyle E[X^2]=\int_{-\infty}^{\infty}x^2f_X(x)\,dx\) (continuous);
                   \(\displaystyle E[X^2]=\sum_x x^2p_X(x)\) (discrete).
                   Also, \(\displaystyle E[X^2]=\operatorname{Var}(X)+(E[X])^2\), when \(E[X^2]&lt;\infty\).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Third raw moment</th>
+                <td>
+                  \(\displaystyle E[X^3]=E[(X-\mu)^3]+3\mu E[X^2]-2\mu^3\), where \(\mu=E[X]\) and \(E[|X|^3]&lt;\infty\).
+                  The first two raw moments alone do not determine the third; the third central moment is also needed.
                 </td>
               </tr>
               <tr>
