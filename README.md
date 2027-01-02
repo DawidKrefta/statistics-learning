@@ -6,3 +6,12 @@ Theorem, the Central Limit Theorem, Confidence Intervals, Hypothesis Testing, Re
 ## Preview locally
 
 Open `index.html` in a browser.
+
+## Deploy to GitHub Pages
+
+In the repository's **Settings → Pages**, under **Build and deployment**, select
+**GitHub Actions** as the source. A repository administrator must enable this
+before the deployment workflow can create a Pages deployment.
+
+The workflow deploys pushes to `main`. After enabling Pages, rerun the failed
+**Deploy to GitHub Pages** workflow or start it manually from the Actions tab.
